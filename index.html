@@ -23,7 +23,7 @@
  "APP_ID": "tmcservice",
  "NAME": "TMC Service",
  "SHORT": "TMC Service",
- "VER": 14,
+ "VER": 15,
  "COLOR": "#1d4ed8",
  "COLOR_DARK": "#1e3a8a",
  "REPORT_COLOR": "#1B7F3B",
@@ -168,9 +168,9 @@ header .hLang{width:auto;min-height:56px;min-width:64px;margin:0;padding:0 8px;b
 @media (max-width:380px){header{gap:6px;padding:8px 10px}header img{width:30px;height:30px}header .t{font-size:17px}}
 .dot{width:14px;height:14px;border-radius:50%;background:#94a3b8;display:inline-block}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.busy{background:#f59e0b}
 main{padding:12px 12px 110px;max-width:600px;margin:0 auto}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd5e1;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;margin:0;border-radius:0;background:#fff;color:#475569;min-height:64px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0 2px}
-nav.tabs button .ticon{font-size:24px}nav.tabs button.on{color:var(--c);border-top:3px solid var(--c);background:#f0fdfa}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid #cbd5e1;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;margin:0;border-radius:0;background:#fff;color:#334155;min-height:64px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0 1px;min-width:0}
+nav.tabs button .ticon{font-size:24px}nav.tabs button.on{color:var(--c);background:#f0fdfa;box-shadow:inset 0 4px 0 var(--c)}
 .badge{position:absolute;top:4px;inset-inline-end:18%;background:#dc2626;color:#fff;border-radius:9px;padding:0 5px;font-size:12px;line-height:18px;font-weight:700}
 .hhero{display:flex;align-items:center;gap:14px}.hhero img{border-radius:14px;flex:none}.hhero h2{margin:0;font-size:21px}#hDate{color:#475569;margin-top:2px}.hhi{font-size:18px;font-weight:700;color:#0f766e;margin-top:2px}
 .loBand{width:100%;min-height:56px;margin:0 0 10px;font-size:18px;font-weight:700}
@@ -179,7 +179,7 @@ nav.tabs button .ticon{font-size:24px}nav.tabs button.on{color:var(--c);border-t
 .tile.sec{background:#fff}.tile:active{background:#f0fdf4}.tile b{font-size:40px;line-height:1}
 .phPick{display:flex;gap:8px}.phPick label{flex:1;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:10px;font-weight:700;font-size:17px;padding:6px;margin:6px 0;cursor:pointer}.phPick label.alt{background:#fff;color:var(--c);border:2px solid var(--c)}.phPick input{display:none}.phPrev{max-width:100%;border-radius:10px;margin-top:6px}.phView{display:block;width:100%;min-height:60px;font-size:19px;font-weight:700;margin:6px 0}.phOv{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;gap:10px}.phOv img{max-width:100%;max-height:80vh;object-fit:contain;background:#fff}.phOv .phMsg{color:#fff;font-size:20px;text-align:center}.phOv button{min-height:60px;font-size:20px;width:100%;max-width:420px}
 .rep{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0}.rep th{background:var(--rc);color:#fff;text-align:left;padding:12px 10px}.rep td{padding:12px 10px;border-bottom:1px solid #d1e7d8}.rep tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--rc) 10%,#fff)}.rep tfoot td{background:color-mix(in srgb,var(--rc) 22%,#fff);color:var(--rc);font-weight:800;border-top:3px solid var(--rc)}/* SERVICE HOOK 3/3 (approved): red overdue report rows (also r._red in repTable) */.rep tr.red td{background:#dc2626!important;color:#fff!important}.repH{background:var(--rc);color:#fff;border-radius:10px;padding:12px;font-weight:800;font-size:19px;margin:6px 0}
-nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:anywhere;max-width:100%}
+nav.tabs .tlab{font-size:10.5px;line-height:1.1;text-align:center;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;-webkit-hyphens:none!important;white-space:normal;max-width:100%}
 .rpBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.rpBar button{margin:0;padding:6px 4px;font-size:16px}.rpBar button.on{background:var(--rc);color:#fff}
 .rpDates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.rpDates>div{min-width:0}.rpDates input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.rpDates label{margin:4px 0 0}
 .rpAct{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rpAct button{margin:0}.rpAct .rpBk{grid-column:1/-1}
@@ -208,13 +208,14 @@ nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:an
 .ncW{background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d}
 .qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}
 
-/*TMC-SIGNIN v1 — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
+/*TMC-SIGNIN v2 (Name + Surname) — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
 .tmcS{position:fixed!important;inset:0!important;z-index:9000!important;overflow:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;margin:0!important;min-height:0!important;background:linear-gradient(var(--tmcS-c,#0f766e),var(--tmcS-cd,#115e59))!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;box-sizing:border-box!important}
 .tmcS *{box-sizing:border-box!important;font-family:inherit!important;letter-spacing:normal!important}
 .tmcS .signin{position:relative!important;width:100%!important;max-width:380px!important;margin:0!important;padding:0!important}
 .tmcS .signin>.card{display:block!important;background:#fff!important;border-radius:14px!important;padding:16px!important;margin:0!important;width:100%!important;max-width:none!important;box-shadow:0 1px 3px #0002!important;text-align:center!important;border:0!important}
 .tmcS .tmcS-logo{display:block!important;width:84px!important;height:84px!important;margin:0 auto!important;border-radius:14px!important;padding:0!important}
 .tmcS .tmcS-t{display:block!important;margin:10px 0 12px!important;padding:0!important;font-size:22px!important;line-height:28px!important;height:28px!important;font-weight:700!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#0f172a!important}
+.tmcS .tmcS-lab{display:block!important;width:100%!important;margin:0 0 4px!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;font-size:15px!important;line-height:20px!important;font-weight:700!important;color:#334155!important;text-align:start!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .tmcS .tmcS-lang,.tmcS .tmcS-name{display:block!important;width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0 0 12px!important;padding:0 14px!important;font-size:18px!important;line-height:normal!important;border:1px solid #cbd5e1!important;border-radius:12px!important;color:#0f172a!important;box-shadow:none!important;outline-offset:0}
 .tmcS .tmcS-lang{background:#eef2f6!important;text-align:center!important;text-align-last:center!important}
 .tmcS .tmcS-name{background:#fff!important;text-align:start!important}
@@ -226,8 +227,12 @@ nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:an
 .tmcS .ncBox b{font-size:17px!important;line-height:22px!important;font-weight:700!important;margin:0 0 4px!important}
 .tmcS .ncBox button{width:100%!important;height:58px!important;min-height:58px!important;margin:12px 0 0!important;padding:0 14px!important;font-size:18px!important;line-height:normal!important;font-weight:700!important;border:0!important;border-radius:12px!important;background:#dc2626!important;color:#fff!important}
 /*END TMC-SIGNIN*/
+
+.navBack{display:block!important;width:100%!important;min-height:58px!important;margin:6px 0 12px!important;padding:10px!important;font-size:18px!important;font-weight:700!important;text-align:center!important;background:#e5e7eb!important;color:#1f2937!important;border:0!important;border-radius:10px!important;box-shadow:none!important}@media print{.navBack{display:none!important}}.navAsk .card h2{font-size:24px}.navAsk .card button{min-height:60px;font-size:22px}
+.qrCv{display:block;width:min(280px,86vw);height:auto;aspect-ratio:1;margin:10px auto;background:#fff;padding:10px;border-radius:12px;direction:ltr}#shareQrCv,#shareQrUrl{direction:ltr;unicode-bidi:isolate}
 </style></head><body>
 <div id="app"></div>
+<script src="shared/qr.js"></script>
 <script>
 "use strict";
 (function(){
@@ -243,14 +248,14 @@ window.TMC={P:P,L:L};
 
 /* ---------------- Texts EN / FR / AR ---------------- */
 const T={en:{
-hello:"Hi",reports:"Reports",rpPick:"Choose a report",rpToday:"Today",rpMonth:"This month",rpDates:"Pick dates",rpFrom:"From",rpTo:"To",rpShow:"Show",rpXls:"📥 Download Excel",rpPrint:"🖨️ Print",rpBack:"⬅ Back",rpNone:"No data for these dates.",rpPeriod:"Period",rpDemo:"Notes per person",rpDate:"Date",rpPerson:"Person",rpNotes:"Notes",rpChars:"Letters",phTake:"📷 Take photo",phPick:"🖼️ Upload photo",phDemo:"Photo (demo)",rpTot:"Total",rpItem:"Item",rpQty:"Count",name:"Your name",nameH:"Type your name",go:"Continue",needName:"Please type your name.",
+hello:"Hi",reports:"Reports",rpPick:"Choose a report",rpToday:"Today",rpMonth:"This month",rpDates:"Pick dates",rpFrom:"From",rpTo:"To",rpShow:"Show",rpXls:"📥 Download Excel",rpPrint:"🖨️ Print",rpBack:"⬅ Back",rpNone:"No data for these dates.",rpPeriod:"Period",rpDemo:"Notes per person",rpDate:"Date",rpPerson:"Person",rpNotes:"Notes",rpChars:"Letters",phTake:"📷 Take photo",phPick:"🖼️ Upload photo",phDemo:"Photo (demo)",rpTot:"Total",rpItem:"Item",rpQty:"Count",name:"Your name",nameH:"Type your name",go:"Continue",needName:"Please type your name.",given:"Name",givenH:"Type your name",sur:"Surname",surH:"Type your surname",needSur:"Please type your surname.",
 pinT:"Enter your PIN",pin:"PIN",pinWrong:"Wrong PIN. Try again.",pinLock:"Too many wrong PINs. Try again in %m min.",other:"Use a different name",
 setT:"Choose a PIN",setH:"4 to 6 numbers. You will use it every time.",pin2:"Type the PIN again",pinBad:"Use 4 to 6 numbers.",pinDiff:"The two PINs are not the same.",save:"Save",
 setupT:"First Admin setup",setupH:"You are the first user. Choose the Admin PIN.",
 waitT:"Waiting for approval",waitH:"%n, the Admin must approve you. Ask the Admin, then tap Check again.",check:"🔄 Check again",
 rejT:"Not approved",rejH:"The Admin did not approve this name. Ask the Admin.",blkT:"Blocked",blkH:"This name is blocked. Ask the Admin.",
 netT:"Internet needed",netH:"Connect to the internet once so the app can load the users.",retry:"🔄 Try again",loading:"Loading…",
-home:"Home",work:"Work",users:"Users",settings:"Settings",share:"Share app",syncNow:"🔄 Sync now",
+home:"Home",work:"Work",users:"Users",settings:"Settings",share:"Share app",shareWa:"💬 Send on WhatsApp",shareQr:"📷 Show QR code",shareMsg:"Here is the app:",syncNow:"🔄 Sync now",
 phT:"🧩 APP FEATURES GO HERE",phH:"This tab is a placeholder. Each app puts its own screens here.",exT:"Example note (demo)",exAdd:"Save note",fix:"✏️ Fix",fixT:"✏️ Fix a mistake (Admin)",fixSave:"💾 Save fix",fixOnly:"Only the Admin can fix a saved record.",fixRef:"⚠️ Your fix was not saved. Only the Admin can fix. Sign in as the Admin and try again.",back:"⬅️ Back",fixed:"fixed by",can:"What I can do",canH:"Ticked = allowed. Ask the Admin to change it.",canEd:"✅ Allowed for",dupT:"Already asked - wait for Admin",dupH:"This name already asked once. Wait for the Admin. If you were approved, type your name and PIN to sign in.",canAdm:"⭐ Admin only: ✏️ Fix, 👥 Approve users",lkFix:"✏️ Fix",lkApp:"👥 Approve users",admOnly:"Admin only",canAll:"⭐ Admin: you can do everything.",noAccess:"You are not allowed to do this.",repT:"📊 Report",expT:"📤 Export",exNone:"No notes yet.",
 synced:"Synced",syncErr:"Sync problem",syncOff:"Sync not set up",offline:"Offline",last:"Last sync",
 pwT:"⚠️ %n change(s) not sent to the Sheet yet",pwOff:"No internet — they will be sent when you are online.",pwDel:"Tap 🔄 Sync now before deleting the app or clearing data, or these changes will be lost.",
@@ -263,14 +268,14 @@ logoutPend:"⚠️ %n change(s) are not sent yet. They stay on this phone and wi
 wipe:"🗑️ Clear this app on this phone",wipeQ:"Delete this app's data on this phone? Other apps are not touched.",wipePend:"⚠️ %n change(s) are NOT sent and will be LOST. Delete anyway?",
 draft:"Your unsaved text was kept.",ncT:"🔴 Not connected",ncH:"The app cannot reach the Sheet. Your work is kept on this phone and sent when it connects.",ncOff:"Sync link missing in this app. Tell the Admin."},
 fr:{
-hello:"Bonjour",reports:"Rapports",rpPick:"Choisir un rapport",rpToday:"Aujourd'hui",rpMonth:"Ce mois",rpDates:"Choisir les dates",rpFrom:"Du",rpTo:"Au",rpShow:"Afficher",rpXls:"📥 Télécharger Excel",rpPrint:"🖨️ Imprimer",rpBack:"⬅ Retour",rpNone:"Aucune donnée pour ces dates.",rpPeriod:"Période",rpDemo:"Notes par personne",rpDate:"Date",rpPerson:"Personne",rpNotes:"Notes",rpChars:"Lettres",phTake:"📷 Prendre une photo",phPick:"🖼️ Téléverser une photo",phDemo:"Photo (démo)",rpTot:"Total",rpItem:"Élément",rpQty:"Nombre",name:"Votre nom",nameH:"Écrivez votre nom",go:"Continuer",needName:"Écrivez votre nom.",
+hello:"Bonjour",reports:"Rapports",rpPick:"Choisir un rapport",rpToday:"Aujourd'hui",rpMonth:"Ce mois",rpDates:"Choisir les dates",rpFrom:"Du",rpTo:"Au",rpShow:"Afficher",rpXls:"📥 Télécharger Excel",rpPrint:"🖨️ Imprimer",rpBack:"⬅ Retour",rpNone:"Aucune donnée pour ces dates.",rpPeriod:"Période",rpDemo:"Notes par personne",rpDate:"Date",rpPerson:"Personne",rpNotes:"Notes",rpChars:"Lettres",phTake:"📷 Prendre une photo",phPick:"🖼️ Téléverser une photo",phDemo:"Photo (démo)",rpTot:"Total",rpItem:"Élément",rpQty:"Nombre",name:"Votre nom",nameH:"Écrivez votre nom",go:"Continuer",needName:"Écrivez votre nom.",given:"Prénom",givenH:"Écrivez votre prénom",sur:"Nom",surH:"Écrivez votre nom",needSur:"Écrivez votre nom de famille.",
 pinT:"Entrez votre PIN",pin:"PIN",pinWrong:"PIN incorrect. Réessayez.",pinLock:"Trop de PIN erronés. Réessayez dans %m min.",other:"Utiliser un autre nom",
 setT:"Choisissez un PIN",setH:"4 à 6 chiffres. Vous l'utiliserez à chaque fois.",pin2:"Retapez le PIN",pinBad:"Utilisez 4 à 6 chiffres.",pinDiff:"Les deux PIN ne sont pas pareils.",save:"Enregistrer",
 setupT:"Configuration de l'Admin",setupH:"Vous êtes le premier utilisateur. Choisissez le PIN Admin.",
 waitT:"En attente d'approbation",waitH:"%n, l'Admin doit vous approuver. Demandez à l'Admin, puis touchez Vérifier.",check:"🔄 Vérifier",
 rejT:"Non approuvé",rejH:"L'Admin n'a pas approuvé ce nom. Demandez à l'Admin.",blkT:"Bloqué",blkH:"Ce nom est bloqué. Demandez à l'Admin.",
 netT:"Internet nécessaire",netH:"Connectez-vous une fois à internet pour charger les utilisateurs.",retry:"🔄 Réessayer",loading:"Chargement…",
-home:"Accueil",work:"Travail",users:"Utilisateurs",settings:"Réglages",share:"Partager l'app",syncNow:"🔄 Synchroniser",
+home:"Accueil",work:"Travail",users:"Utilisateurs",settings:"Réglages",share:"Partager l'app",shareWa:"💬 Envoyer sur WhatsApp",shareQr:"📷 Voir le code QR",shareMsg:"Voici l'application :",syncNow:"🔄 Synchroniser",
 phT:"🧩 LES FONCTIONS DE L'APP VONT ICI",phH:"Cet onglet est un emplacement. Chaque app y met ses écrans.",exT:"Note d'exemple (démo)",exAdd:"Enregistrer la note",fix:"✏️ Corriger",fixT:"✏️ Corriger une erreur (Admin)",fixSave:"💾 Enregistrer",fixOnly:"Seul l'Admin peut corriger un enregistrement.",fixRef:"⚠️ Votre correction n'est pas enregistrée. Seul l'Admin peut corriger. Connectez-vous comme Admin et réessayez.",back:"⬅️ Retour",fixed:"corrigé par",can:"Mes droits",canH:"Coché = autorisé. Demandez à l'Admin pour changer.",canEd:"✅ Autorisé pour",dupT:"Déjà demandé - attendez l'Admin",dupH:"Ce nom a déjà demandé. Attendez l'Admin. Si vous êtes accepté, tapez votre nom et PIN.",canAdm:"⭐ Admin seulement : ✏️ Corriger, 👥 Approuver",lkFix:"✏️ Corriger",lkApp:"👥 Approuver",admOnly:"Admin seulement",canAll:"⭐ Admin : vous pouvez tout faire.",noAccess:"Vous n'avez pas le droit de faire ceci.",repT:"📊 Rapport",expT:"📤 Exporter",exNone:"Pas encore de notes.",
 synced:"Synchronisé",syncErr:"Problème de synchro",syncOff:"Synchro non configurée",offline:"Hors ligne",last:"Dernière synchro",
 pwT:"⚠️ %n modification(s) pas encore envoyée(s) à la feuille",pwOff:"Pas d'internet — elles seront envoyées dès que vous serez en ligne.",pwDel:"Touchez 🔄 Synchroniser avant de supprimer l'application ou d'effacer les données, sinon ces modifications seront perdues.",
@@ -283,14 +288,14 @@ logoutPend:"⚠️ %n modification(s) pas encore envoyée(s). Elles restent sur 
 wipe:"🗑️ Effacer cette app sur ce téléphone",wipeQ:"Effacer les données de cette app sur ce téléphone ? Les autres apps ne sont pas touchées.",wipePend:"⚠️ %n modification(s) NON envoyée(s) seront PERDUES. Effacer quand même ?",
 draft:"Votre texte non enregistré a été gardé.",ncT:"🔴 Pas connecté",ncH:"L'app n'arrive pas à joindre la feuille. Votre travail reste sur ce téléphone et sera envoyé à la connexion.",ncOff:"Lien de synchro absent dans cette app. Prévenez l'Admin."},
 ar:{
-hello:"مرحبا",reports:"التقارير",rpPick:"اختر تقريرا",rpToday:"اليوم",rpMonth:"هذا الشهر",rpDates:"اختر التواريخ",rpFrom:"من",rpTo:"إلى",rpShow:"عرض",rpXls:"📥 تنزيل Excel",rpPrint:"🖨️ طباعة",rpBack:"⬅ رجوع",rpNone:"لا توجد بيانات لهذه التواريخ.",rpPeriod:"الفترة",rpDemo:"الملاحظات لكل شخص",rpDate:"التاريخ",rpPerson:"الشخص",rpNotes:"الملاحظات",rpChars:"الحروف",phTake:"📷 التقط صورة",phPick:"🖼️ رفع صورة",phDemo:"صورة (تجربة)",rpTot:"المجموع",rpItem:"البند",rpQty:"العدد",name:"اسمك",nameH:"اكتب اسمك",go:"متابعة",needName:"من فضلك اكتب اسمك.",
+hello:"مرحبا",reports:"التقارير",rpPick:"اختر تقريرا",rpToday:"اليوم",rpMonth:"هذا الشهر",rpDates:"اختر التواريخ",rpFrom:"من",rpTo:"إلى",rpShow:"عرض",rpXls:"📥 تنزيل Excel",rpPrint:"🖨️ طباعة",rpBack:"⬅ رجوع",rpNone:"لا توجد بيانات لهذه التواريخ.",rpPeriod:"الفترة",rpDemo:"الملاحظات لكل شخص",rpDate:"التاريخ",rpPerson:"الشخص",rpNotes:"الملاحظات",rpChars:"الحروف",phTake:"📷 التقط صورة",phPick:"🖼️ رفع صورة",phDemo:"صورة (تجربة)",rpTot:"المجموع",rpItem:"البند",rpQty:"العدد",name:"اسمك",nameH:"اكتب اسمك",go:"متابعة",needName:"من فضلك اكتب اسمك.",given:"الاسم",givenH:"اكتب اسمك",sur:"اسم العائلة",surH:"اكتب اسم العائلة",needSur:"من فضلك اكتب اسم العائلة.",
 pinT:"أدخل رمز PIN",pin:"PIN",pinWrong:"رمز خاطئ. حاول مرة أخرى.",pinLock:"رموز PIN خاطئة كثيرة. حاول مرة أخرى بعد %m دقيقة.",other:"استخدام اسم آخر",
 setT:"اختر رمز PIN",setH:"من 4 إلى 6 أرقام. ستستخدمه كل مرة.",pin2:"اكتب الرمز مرة أخرى",pinBad:"استخدم من 4 إلى 6 أرقام.",pinDiff:"الرمزان غير متطابقين.",save:"حفظ",
 setupT:"إعداد المسؤول الأول",setupH:"أنت أول مستخدم. اختر رمز المسؤول.",
 waitT:"بانتظار الموافقة",waitH:"%n، يجب أن يوافق المسؤول عليك. اسأل المسؤول ثم اضغط تحقق مرة أخرى.",check:"🔄 تحقق مرة أخرى",
 rejT:"غير موافق عليه",rejH:"لم يوافق المسؤول على هذا الاسم. اسأل المسؤول.",blkT:"محظور",blkH:"هذا الاسم محظور. اسأل المسؤول.",
 netT:"يلزم الإنترنت",netH:"اتصل بالإنترنت مرة واحدة ليتم تحميل المستخدمين.",retry:"🔄 حاول مرة أخرى",loading:"جار التحميل…",
-home:"الرئيسية",work:"العمل",users:"المستخدمون",settings:"الإعدادات",share:"مشاركة التطبيق",syncNow:"🔄 مزامنة الآن",
+home:"الرئيسية",work:"العمل",users:"المستخدمون",settings:"الإعدادات",share:"مشاركة التطبيق",shareWa:"💬 إرسال عبر واتساب",shareQr:"📷 عرض رمز QR",shareMsg:"هذا هو التطبيق:",syncNow:"🔄 مزامنة الآن",
 phT:"🧩 ميزات التطبيق توضع هنا",phH:"هذا التبويب مكان مخصص. كل تطبيق يضع شاشاته هنا.",exT:"ملاحظة مثال (تجربة)",exAdd:"حفظ الملاحظة",fix:"✏️ تصحيح",fixT:"✏️ تصحيح خطأ (المدير)",fixSave:"💾 حفظ التصحيح",fixOnly:"المدير فقط يمكنه تصحيح سجل محفوظ.",fixRef:"⚠️ لم يتم حفظ التصحيح. المدير فقط يمكنه التصحيح. سجّل الدخول كمدير وحاول مرة أخرى.",back:"⬅️ رجوع",fixed:"صححه",can:"ما يمكنني فعله",canH:"المؤشَّر = مسموح. اطلب من المدير التغيير.",canEd:"✅ مسموح لـ",dupT:"تم الطلب - انتظر المدير",dupH:"هذا الاسم طلب من قبل. انتظر المدير. إذا تمت الموافقة، اكتب اسمك والرقم السري.",canAdm:"⭐ للمدير فقط: ✏️ تصحيح، 👥 قبول المستخدمين",lkFix:"✏️ تصحيح",lkApp:"👥 قبول المستخدمين",admOnly:"للمدير فقط",canAll:"⭐ المدير: يمكنك فعل كل شيء.",noAccess:"غير مسموح لك بهذا.",repT:"📊 تقرير",expT:"📤 تصدير",exNone:"لا توجد ملاحظات بعد.",
 synced:"تمت المزامنة",syncErr:"مشكلة في المزامنة",syncOff:"المزامنة غير مُعدة",offline:"غير متصل",last:"آخر مزامنة",
 pwT:"⚠️ %n تغيير لم يُرسل إلى الجدول بعد",pwOff:"لا يوجد إنترنت — سيتم الإرسال عند الاتصال.",pwDel:"اضغط 🔄 مزامنة الآن قبل حذف التطبيق أو مسح البيانات، وإلا ستضيع هذه التغييرات.",
@@ -318,7 +323,12 @@ window.TMC.T=T;window.TMC.t=t;
 const ADMIN_KEY=C.ADMIN_ALIASES[0];
 const NK=x=>{const n=String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s.]+/g,"");return C.ADMIN_ALIASES.indexOf(n)>=0?ADMIN_KEY:n};
 const clean=x=>String(x||"").trim().replace(/\s+/g," ");
-window.TMC.NK=NK;
+function joinName(g,s){return clean(clean(g)+" "+clean(s))}
+function splitLast(n){n=clean(n);if(!n)return{g:"",s:""};const i=n.lastIndexOf(" ");return i<0?{g:n,s:""}:{g:clean(n.slice(0,i)),s:clean(n.slice(i+1))}}
+function lastGiven(){const v=L.get("lastGiven");return v!=null&&v!==""?v:splitLast(L.get("lastName")||"").g}
+function lastSur(){const v=L.get("lastSur");return v!=null?v:splitLast(L.get("lastName")||"").s}
+function isOneWord(n){n=clean(n);return !!n&&!/\s/.test(n)}
+window.TMC.NK=NK;window.TMC.joinName=joinName;window.TMC.splitLast=splitLast;
 
 /* ---------------- Records + sync ---------------- */
 let R=L.j("recs",{}),dirty=L.j("dirty",{});
@@ -328,12 +338,51 @@ const all=kind=>Object.keys(R).map(k=>R[k]).filter(r=>r.kind===kind&&!r.del).map
 /* ADMIN FIX RULE: staff may only ADD. Changing/deleting an existing record (not "u") is Admin-only; the server enforces it too. */
 /* PERMISSIONS: the Admin ticks what each person may do (CONFIG.PERMS). Admin = everything. The server checks too. */
 function permsOf(u){return u&&Array.isArray(u.perms)?u.perms:(C.PERM_DEFAULT||[])}
-function can(p,u){u=u||me();return !!u&&(!!u.admin||permsOf(u).indexOf(p)>=0)}
+function can(p,u){u=u||me();return !!u&&(!!u.admin||isDep(u)||permsOf(u).indexOf(p)>=0)}
 function canKind(kind,what,u){const k=(C.PERM_KINDS||{})[kind];if(!k||!k[what])return true;const n=k[what];return Array.isArray(n)?n.some(p=>can(p,u)):can(n,u)}  /* v7: a list = any one of these ticks */
 function permLab(p){return p[lang]||p.en}
+function isMain(u){return isMainU(u)} /* Service: the base name for the main-Admin check */
+window.TMC.isMain=isMain;
+/* ==== BASE VER 16 DEPUTY ADMIN (Johan via TMC Base, 28 Nov 2026) ====
+   Same rules as Fuel's Deputy (Elton). Flag deputy:1 on an ACTIVE non-Admin user, several allowed per app. Set / cleared ONLY by the MAIN Admin (Users: Make Deputy).
+   A Deputy is NOT u.admin. A Deputy can: approve and reject (remove) WAITING people, approve (ap 0 -> 1) and cancel (who / when / why kept) WAITING records,
+   view photos, see all reports and do all daily work. A Deputy can NOT: make or remove a Deputy, touch an Admin (or the main Admin), block / remove / reset an
+   active user, change ticks, fix records, change sync settings, or publish / update the app. No preset names: the main Admin picks Deputies in each app. ==== */
+function depFlag(u){return !!u&&(u.deputy===1||u.deputy===true||u.deputy==="1")}
+function isDep(u){return !!u&&!u.admin&&u.status==="active"&&depFlag(u)&&!isMain(u)}
+function canApproveUsers(u){u=u||me();return !!u&&(!!u.admin||isDep(u))}
+function sameExcept(a,b,skip){const c=o=>{const x=Object.assign({},o||{});skip.forEach(k=>delete x[k]);return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]))};return c(a)===c(b)}
+const apWait=d=>!!d&&(d.ap===0||d.ap==="0");
+/* user record writes: only the main Admin sets/clears Deputy; a Deputy may only approve a WAITING person (pending -> active, default ticks), never an alias of the main Admin */
+function depUOk(k,data){const m=me();if(!m)return true;const o=R[k]&&!R[k].del?R[k].data:null,od=depFlag(o),nd=depFlag(data);
+  if(od!==nd&&!isMain(m))return false;if(nd&&data&&(data.admin||isMain(data)||data.status!=="active"))return false;
+  if(m.admin||!o||String(o.id)===String(m.id)||!isDep(m))return true;
+  return o.status==="pending"&&!!data&&data.status==="active"&&!data.admin&&NK(data.name)!==ADMIN_KEY&&sameExcept(o,data,["status","perms"])}
+/* record approval by a Deputy: only ap 0 -> 1 (+ apBy / apAt / apWhy), nothing else changes */
+function depApOk(kind,o,n){return isDep(me())&&kind!=="u"&&apWait(o)&&!!n&&n.ap===1&&n.apBy===me().name&&sameExcept(o,n,["ap","apBy","apAt","apWhy"])}
+function depTok(u){return u.admin?canFix():!!(sTok()||!sCode())}
+function depApprove(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const r=R[kind+":"+id];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  const d=Object.assign({},r.data,{ap:1,apBy:u.name,apAt:new Date().toISOString()});if(why)d.apWhy=String(why).slice(0,160);
+  return put(kind,id,d)===false?{ok:false,error:"refused"}:{ok:true}}
+function depCancel(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const k=kind+":"+id,r=R[k];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  why=String(why||"").replace(/\s+/g," ").trim().slice(0,160);if(!why)return {ok:false,error:"need_reason"};
+  const d=Object.assign({},r.data,{cx:1,cxBy:u.name,cxAt:new Date().toISOString(),cxWhy:why});
+  R[k]={kind:kind,id:String(id),u:Math.max(Date.now(),r.u+1),del:1,data:d};dirty[k]=1;saveR();syncSoon();return {ok:true}}
+function depCtl(u,m){return isMain(m)&&u&&u.status==="active"&&!u.admin&&!isMain(u)?`<button type="button" class="sm dep${depFlag(u)?" on":""}" data-dep="${esc(u.id)}" data-on="${depFlag(u)?0:1}" id="depB_${esc(u.id)}">🎖️ ${esc(t(depFlag(u)?"depRem":"depMake"))}</button>`:""}
+function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return false}const u=Object.assign({},users().find(x=>x.id===uid));
+  if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
+  const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
+{const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
+Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
+Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
+Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
+Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:setDeputy,depUOk:depUOk,depApOk:depApOk,depApprove:depApprove,depCancel:depCancel});
+/* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 /* v6 ADMIN FIX RULE (phone): role + token decide, never the team code alone (tests/admin_fix_test_spec.md). */
 function canFix(){const m=me();if(!(m&&m.admin))return false;return !!(sTok()||!sCode())}
-function put(kind,id,data){const k=kind+":"+id;if(kind==="u"){const w=mainEditWhy(users().find(x=>x.id===String(id)),data);if(w){toast(t(w));return false}}if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
+function put(kind,id,data){const k=kind+":"+id;if(kind==="u"){const w=mainEditWhy(users().find(x=>x.id===String(id)),data);if(w){toast(t(w));return false}}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
 function remove(kind,id){const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -362,14 +411,14 @@ let relog=null,relogNo=0,force={};
 function syncNow(){
   // token phone signed in offline (or token lost): get a new token with this phone's own stored PIN hash
   // v6: an Admin on a team-code phone also gets its own token (so its fixes count as Admin). If that fails, it keeps syncing by code.
-  const adm=me(),codeAdm=!tokMode()&&sUrl()&&sCode()&&adm&&adm.admin&&adm.pinH&&!relogNo;
+  const adm=me(),codeAdm=!tokMode()&&sUrl()&&sCode()&&adm&&(adm.admin||isDep(adm))&&adm.pinH&&!relogNo;
   if((tokMode()||codeAdm)&&!sTok()){const u=me();if(!u||!u.pinH)return Promise.resolve(false);
     if(!relog)relog=api({action:"login",id:u.id,pinH:u.pinH}).then(j=>{relog=null;if(j&&j.ok){L.set("tok",j.token);return syncNow()}if(codeAdm){relogNo=1;return syncNow()}if(j&&j.error!=="locked"){signOut();render()}return false},()=>{relog=null;if(codeAdm){relogNo=1;return syncNow()}syncSoon(30000);return false});
     return relog}
   if(!syncOn())return Promise.resolve(false);
   if(busy)return busy;
-  const keys=Object.keys(dirty),sent={};
-  const changes=keys.map(k=>{const r=R[k];sent[k]=r.u;return {kind:r.kind,id:r.id,u:r.u,del:r.del,data:r.data}});
+  const keys=Object.keys(dirty),sent={},dS=[];
+  const changes=keys.map(k=>{const r=R[k];sent[k]=r.u;if(isDep(adm)&&((r.kind==="u"&&String(r.id)!==String(adm.id))||(r.kind!=="u"&&r.data&&(r.data.apBy===adm.name&&r.data.ap===1||r.del&&r.data.cx===1))))dS.push(k);return {kind:r.kind,id:r.id,u:r.u,del:r.del,data:r.data}});
   sState="busy";paintSync();
   busy=fetch(sUrl(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"sync",code:sTok()?undefined:(sCode()||undefined),token:sTok()||undefined,device:dev,since:+(L.get("since")||0),changes:changes})})
   .then(r=>r.json()).then(j=>{
@@ -382,8 +431,9 @@ function syncNow(){
       let d=s.data;if(typeof d==="string"){try{d=d?JSON.parse(d):null}catch(e){d=null}}if(s.kind==="u"&&(s.del||!d)&&loc&&!loc.del&&!(s.del&&d&&d.discarded===1))return;if(s.kind==="u"&&d&&!d.pinH&&d.hasPin&&!d.pinReset&&loc&&loc.data&&loc.data.pinH){d.pinH=loc.data.pinH;d.salt=loc.data.salt}R[k]={kind:s.kind,id:String(s.id),u:u,del:s.del?1:0,data:d}});
     L.set("since",String(j.now||Date.now()));L.set("lastOk",String(Date.now()));saveR();fails=0;sState="ok";netBad=false;
     /* v6: the server refused a fix (admin_only_fix): plain message + take the server copy back */
-    if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="main_demote"?"mainDem":j.refusedWhy==="main_rename"?"mainRen":j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
+    if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="deputy"?"depNo":j.refusedWhy==="main_demote"?"mainDem":j.refusedWhy==="main_rename"?"mainRen":j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
     else if(j.refused&&j.refusedWhy==="admin_only_fix"){Object.keys(sent).forEach(k=>{if(k.indexOf("u:")!==0&&!dirty[k])force[k]=1});L.set("since","0");toast(t("fixRef"));syncSoon(200)}
+    else if(dS.length&&(!j.dep||j.refusedWhy==="deputy")){dS.forEach(k=>{if(!dirty[k])force[k]=1});L.set("since","0");toast(t("depSrv"));syncSoon(200)}  /* VER 16: server without the Deputy update -> take the server copy back */
     /* v7: the server refused a job card (stock would go below zero, no Admin override): drop it here too */
     if(Array.isArray(j.refusedStock)&&j.refusedStock.length){j.refusedStock.forEach(k=>{if(!dirty[k]&&R[k])delete R[k]});saveR();toast(t("jcNegRef"))}
     return true})
@@ -417,7 +467,7 @@ function clearFail(k){const F=L.j("pinFail",{});delete F[k];L.sj("pinFail",F)}
 
 /* ---------------- Screens ---------------- */
 let tab="home",flow=null; // flow = sign-in sub-screen
-function card(inner){return `<div class="full"><div class="signin"><div class="card"><img class="logo" src="icons/icon-192.png?v=14" alt="">${inner}${insHTML()}</div><div id="ncW" class="bar ncW ncBox"></div></div></div>`}
+function card(inner){return `<div class="full"><div class="signin"><div class="card"><img class="logo" src="icons/icon-192.png?v=15" alt="">${inner}${insHTML()}</div><div id="ncW" class="bar ncW ncBox"></div></div></div>`}
 function langBtns(){return `<div class="langs"><select id="langSel" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select></div>`}
 function pinInput(id,ph){return `<div class="pw"><input id="${id}" name="${C.APP_ID}-${id}-${Math.random().toString(36).slice(2,7)}" class="msk" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="${esc(ph)}"><button type="button" class="eye" data-eye="${id}">👁</button></div>`}
 function render(){
@@ -425,17 +475,23 @@ function render(){
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!u.admin)tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";if(window.TMC.appViews&&window.TMC.appViews[tab]&&!tabsOf(u).some(x=>x[0]===tab))tab="home";
-  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png?v=14" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";if(window.TMC.appViews&&window.TMC.appViews[tab]&&!tabsOf(u).some(x=>x[0]===tab))tab="home";
+  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png?v=15" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();
 }
 /* ONE list feeds the bottom tabs AND the Home tiles (same screens, icons, names, order) */
-function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","🧩"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(window.TMC.appTabs?window.TMC.appTabs(u):[]),["can","✅"],...(u.admin?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","🧩"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(window.TMC.appTabs?window.TMC.appTabs(u):[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
-function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${tab===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc(t(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
+/* Short bottom-tab / Home-tile names (Fuel style): no word breaks mid-word at 360 px with up to 8 tabs. Headings keep the full names. */
+Object.assign(T.en,{tl_work:"Service",tl_reports:"Reports",tl_store:"Parts",tl_foodin:"Receive",tl_can:"My rights",tl_users:"Users",tl_settings:"Settings"});
+Object.assign(T.fr,{tl_work:"Service",tl_reports:"Rapp.",tl_store:"Pièces",tl_foodin:"Reçu",tl_can:"Mes droits",tl_users:"Équipe",tl_settings:"Régl."});
+if(T.ar)Object.assign(T.ar,{tl_work:"الصيانة",tl_reports:"التقارير",tl_store:"القطع",tl_foodin:"الوارد",tl_can:"صلاحياتي",tl_users:"الفريق",tl_settings:"إعدادات"});
+const tbl=k=>(T[lang]&&T[lang]["tl_"+k])||t(k);
+window.TMC.tbl=tbl;
+function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${tab===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc(tbl(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
 window.TMC.render=render;
 
 function signinHTML(){
@@ -449,7 +505,7 @@ function signinHTML(){
   if(f.s==="gone")return card(`<h2 id="goneT">❌ ${esc(t("goneT"))}</h2><p class="hint" style="font-size:18px">${esc(t("goneH"))}</p><button type="button" id="fAgain" style="min-height:60px">${esc(t("again"))}</button><button type="button" class="sec" id="fOther" style="min-height:60px">${esc(t("other"))}</button>`);
   if(f.s==="rej")return card(`<h2>❌ ${esc(t("rejT"))}</h2><p class="hint">${esc(t("rejH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
   if(f.s==="blk")return card(`<h2>⛔ ${esc(t("blkT"))}</h2><p class="hint">${esc(t("blkH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
-  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png?v=14" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("nameH"))}" value="${esc(L.get("lastName")||"")}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert"></div></div></div>`;
+  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png?v=15" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select><label class="tmcS-lab" for="fName">${esc(t("given"))}</label><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("givenH"))}" value="${esc(lastGiven())}" aria-label="${esc(t("given"))}"><label class="tmcS-lab" for="fSur">${esc(t("sur"))}</label><input id="fSur" class="tmcS-name tmcS-sur" name="${C.APP_ID}-sur" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("surH"))}" value="${esc(lastSur())}" aria-label="${esc(t("sur"))}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert"></div></div></div>`;
 }
 function err(m){const e=$("fErr");if(e){e.textContent=m;e.style.display="block"}}
 function bindCommon(){
@@ -461,8 +517,10 @@ function bindSignin(){
   bindCommon();
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("fOther",()=>{flow=null;render()});
-  on("fName2",()=>startName($("fName").value));
-  const n=$("fName");if(n)n.onkeydown=e=>{if(e.key==="Enter")startName(n.value)};
+  on("fName2",()=>startFromBoxes());
+  const n=$("fName"),su=$("fSur");
+  if(n)n.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(su&&!clean(su.value))su.focus();else startFromBoxes()}};
+  if(su)su.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();startFromBoxes()}};
   on("fRetry",()=>startName(flow.name));
   on("fCheck",()=>{if(tokMode())return srvLookup(flow.name,false);const nm=flow.name;syncNow().then(()=>{const K=NK(nm);if(!users().some(u=>NK(u.name)===K)){flow={s:"gone",name:nm};return render()}lookup(nm)})});  // v9: request removed → offer a fresh one
   on("fAgain",()=>startName(flow.name));
@@ -470,26 +528,29 @@ function bindSignin(){
   const p=$("fPin");if(p){p.focus();p.onkeydown=e=>{if(e.key==="Enter")(flow.s==="pin"?checkPin:setPin)()}}
 }
 /* VER 4 token flow: ask the script who this name is (works on a fresh phone with no code) */
-async function startName(raw){
+function startFromBoxes(){const g=clean(($("fName")||{}).value),s=clean(($("fSur")||{}).value);if(!g)return err(t("needName"));if(!s){L.set("lastGiven",g);L.set("lastSur","");L.set("lastName",g);return startName(g,{needSurIfNew:true})}const name=joinName(g,s);L.set("lastGiven",g);L.set("lastSur",s);L.set("lastName",name);return startName(name)}
+function needSurBack(){flow=null;render();return err(t("needSur"))}
+async function startName(raw,opt){
   const name=clean(raw);if(!name)return err(t("needName"));
-  L.set("lastName",name);
-  if(tokMode())return srvLookup(name,true);
+  const needSur=!!(opt&&opt.needSurIfNew);
+  if(!needSur)L.set("lastName",name);
+  if(tokMode())return srvLookup(name,!needSur,{needSurIfNew:needSur});
   // fresh phone / reinstall: pull everything from the Sheet BEFORE matching the name
   if(syncOn()&&!(+(L.get("since")||0)>0)){flow={s:"loading",name:name};render();await syncNow();
     if(!(+(L.get("since")||0)>0)&&!users().length){flow={s:"net",name:name};render();return}}
   lookup(name);
 }
-async function srvLookup(name,reg){
+async function srvLookup(name,reg,opt){
   flow={s:"loading",name:name};render();
   let j;try{j=await api({action:"status",name:name});if(j&&j.ok&&j.state==="none"&&reg)j=await api({action:"register",name:name})}catch(e){j=null}
-  if(!j||!j.ok){if(users().length)return lookup(name,true);flow={s:"net",name:name};return render()}
+  if(!j||!j.ok){if(users().length)return lookup(name,true,opt&&opt.needSurIfNew);flow={s:"net",name:name};return render()}
   const st=j.state;
   if(st==="active"){const u=users().find(x=>x.id===j.id)||{id:j.id,name:j.name};flow={s:j.hasPin?"pin":"set",u:Object.assign({},u,{name:j.name,salt:j.salt||u.salt}),name:name,srv:1};return render()}
   if(st==="setup"){flow={s:"set",setup:true,u:{id:"",name:C.ADMIN_NAME},name:name,srv:1};return render()}
   if(st==="blocked"){flow={s:"blk",name:name};return render()}
   if(st==="rejected"){flow={s:"rej",name:name};return render()}
   if(st==="dup"||(st==="pending"&&j.other)){flow={s:"dup",name:name,srv:1};return render()}  // ONE request per name per app
-  if(st==="none"&&!reg){flow={s:"gone",name:name};return render()}  // v9: the Admin removed this request
+if(st==="none"&&!reg){if(opt&&opt.needSurIfNew)return needSurBack();flow={s:"gone",name:name};return render()}  // v9: discarded; Name+Surname: one-word new request → need surname
   flow={s:"wait",name:name,srv:1};render();
 }
 async function gotToken(j,u){
@@ -499,8 +560,8 @@ async function gotToken(j,u){
   if(!me_.pinH&&u&&u.pinH){me_.pinH=u.pinH;me_.salt=u.salt;saveR()}
   L.set("uid",me_.id);L.set("uok",me_.id+":"+me_.pinH);tab="home";flow=null;render();
 }
-function lookup(name,localOnly){
-  if(tokMode()&&!localOnly)return srvLookup(name,true);
+function lookup(name,localOnly,needSur){
+  if(tokMode()&&!localOnly)return srvLookup(name,!needSur,{needSurIfNew:!!needSur});
   const K=NK(name),all_=users().filter(u=>NK(u.name)===K),ok=all_.filter(approved);
   if(ok.length===1){if(!ok[0].pinH&&ok[0].hasPin&&!tokMode()&&navigator.onLine&&!localOnly)return srvLookup(name,true);if((tokMode()||ok[0].hasPin)&&!ok[0].pinH){flow={s:"net",name:name};return render()}  // token phones only hold their own PIN hash
     flow={s:ok[0].pinH?"pin":"set",u:ok[0],name:name};return render()}
@@ -509,6 +570,8 @@ function lookup(name,localOnly){
     if(all_.some(u=>u.status==="rejected")){flow={s:"rej",name:name};return render()}
     if(!hasAdmin()&&K===ADMIN_KEY){flow={s:"set",setup:true,u:{id:"u"+Date.now(),name:C.ADMIN_NAME,status:"active",admin:1,dev:dev,at:new Date().toISOString()},name:name};return render()}
   }
+  // Name + Surname: a brand-new one-word name is not a join request — ask for the surname
+  if(needSur&&isOneWord(name)&&K!==ADMIN_KEY&&!users().some(u=>NK(u.name)===K))return needSurBack();
   // no single approved match (none, or 2+ sharing the key): a normal approval request
   if(tokMode()){flow={s:"net",name:name};return render()}  // token phones register on the server only
   const own=users().find(u=>u.status==="pending"&&NK(u.name)===K&&(ok.length<2||(u.dev===dev&&clean(u.name).toLowerCase()===name.toLowerCase())));
@@ -540,13 +603,15 @@ async function setPin(){
 function viewHTML(u){
   if(tab==="work")return workHTML(u);
   if(tab==="users")return usersHTML(u);
+  if(tab==="settings"&&shareQr)return shareQrHTML();
+  if(tab==="settings"&&syncScr)return syncHTML(u);
   if(tab==="settings")return settingsHTML(u);
   if(tab==="can")return canHTML(u);
   if(tab==="reports")return repScreenHTML(u);
   /* SERVICE HOOK 4 (v7): app screens (Parts store) */if(window.TMC.appViews&&window.TMC.appViews[tab])return window.TMC.appViews[tab].html(u);
   const np=users().filter(x=>x.status==="pending").length;
-  return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png?v=14" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
-  <div class="tiles">${tabsOf(u).filter(x=>x[0]!=="home").map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`).join("")}</div>${/* SERVICE HOOK 1/3 (approved): app list on Home */""}${window.TMC.homeExtra?window.TMC.homeExtra(u):""}`;
+  return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png?v=15" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
+  <div class="tiles">${tabsOf(u).filter(x=>x[0]!=="home").map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(tbl(k))}${n?` (${n})`:""}</button>`).join("")}</div>${/* SERVICE HOOK 1/3 (approved): app list on Home */""}${window.TMC.homeExtra?window.TMC.homeExtra(u):""}`;
 }
 /* ---- PHOTO: every photo field = 2 big buttons (camera OR phone gallery), same handler ----
    photoHTML(id) -> HTML; bindPhoto(id, cb) -> cb(dataUrl) after resize/compress (VER 9: max 800px, JPEG 0.5 → ≤ ~100 KB). */
@@ -589,12 +654,12 @@ function phPump(){if(phBusy||!syncOn()||!navigator.onLine)return Promise.resolve
   .catch(e=>{phBusy=false;phFails++;phSoon(Math.min(300000,15000*Math.pow(2,phFails-1)));return sent})}
 phQ.all().then(q=>{q.forEach(o=>phLocal[o.id]=1);if(q.length)phSoon(5000)}).catch(()=>{});
 addEventListener("online",()=>phSoon(1500));
-function phBtn(id){const u=me();if(!id||!u||!u.admin)return "";const s=phState(id);
+function phBtn(id){const u=me();if(!id||!u||!(u.admin||isDep(u)))return "";const s=phState(id);
   if(s==="removed")return `<p class="hint phGone">${esc(t("phGone"))}</p>`;
   return `<button type="button" class="phView" data-phv="${esc(id)}">${esc(t("phView"))}</button>`}
 function phShow(src,msg){let o=document.getElementById("phOv");if(!o){o=document.createElement("div");o.id="phOv";o.className="phOv";document.body.appendChild(o)}
   o.innerHTML=`${src?`<img alt="" src="${esc(src)}">`:`<p class="phMsg">${esc(msg||"")}</p>`}<button type="button" id="phOvX">${esc(t("phClose"))}</button>`;$("phOvX").onclick=()=>o.remove()}
-function phView(id){const u=me();if(!u||!u.admin)return Promise.resolve(false);
+function phView(id){const u=me();if(!u||!(u.admin||isDep(u)))return Promise.resolve(false);
   return phQ.get(id).catch(()=>null).then(o=>{if(o&&o.d){phShow(o.d);return true}const d=phRec(id);
     if(d&&d.removed){phShow("",t("phGone"));return false}if(window.TMC.phLocalGet){const x=window.TMC.phLocalGet(id);if(x){phShow(x);return true}}
     if(!d){phShow("",t("phWait"));return false}phShow("",t("phLoad"));
@@ -661,10 +726,10 @@ function repScreenHTML(u){
  if(!def)return `<div class="box rpList" id="rpList"><h2>📊 ${esc(t("reports"))}</h2><p class="hint">${esc(t("rpPick"))}</p>${REPORTS.map(r=>`<button type="button" class="sec" data-rp="${esc(r.id)}">📊 ${esc(tx(r.title))}</button>`).join("")}</div>`;
  if(def.screen)return def.screen(u);
  const D=rpData(def),[f,to]=[D.f,D.to];
- return `<div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["month","rpMonth"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
+ return `<button type="button" class="sec rpBk" id="rpBack">${esc(t("rpBack"))}</button><div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["month","rpMonth"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
  ${rp.p==="pick"?`<div class="rpDates"><div><label for="rpF">${esc(t("rpFrom"))}</label><input type="date" id="rpF" value="${esc(f)}"></div><div><label for="rpT">${esc(t("rpTo"))}</label><input type="date" id="rpT" value="${esc(to)}"></div></div><button type="button" id="rpGo">${esc(t("rpShow"))}</button>`:""}</div>
  <div class="box" id="rpOut">${repTable(def,D)}</div>
- <div class="rpAct noPr">${canXlsU(u)?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button><button type="button" class="sec rpBk" id="rpBack">${esc(t("rpBack"))}</button></div>`}
+ <div class="rpAct noPr">${canXlsU(u)?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button></div>`}
 function canXlsU(u){return repOk(u)}
 function bindRep(u){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{rp.id=b.dataset.rp;render()});
@@ -797,7 +862,7 @@ const svLastC=s=>!s.p?(s.v.reading==null||s.v.reading===""?"—":svNum(s.v.readi
 const svDueC=s=>!s.p?"—":s.p.unit==="m"?svDt(s.p.due):svNum(s.p.due)+" "+svU(s.p.unit);
 const svRemC=s=>{if(s.g===3)return s.l.txt;const n=s.l.n,u=s.p.unit==="m"?" "+t("rsDays"):" "+svU(s.p.unit);return (n<0?"−":"")+svNum(Math.abs(n))+u};
 function svPrintHTML(u){const S=svStats(),cnt=[0,0,0,0];S.forEach(s=>cnt[s.g]++);const [f,to]=svRange(),D=svDone(f,to),M=mnInPeriod(f,to),site=svSite();
- return `<div id="svPrint" class="svA4"><div class="hd"><div class="l"><img src="icons/icon-192.png?v=14" alt=""><div><div class="co">${esc(C.NAME)}</div><div class="co2">${esc(t("rsTitle"))}</div></div></div>
+ return `<div id="svPrint" class="svA4"><div class="hd"><div class="l"><img src="icons/icon-192.png?v=15" alt=""><div><div class="co">${esc(C.NAME)}</div><div class="co2">${esc(t("rsTitle"))}</div></div></div>
  <div class="r"><div class="title">${esc(t("rsA4T"))}</div><table class="meta"><tr><td class="k">${esc(t("rsPer"))}</td><td>${esc(svDt(f))} – ${esc(svDt(to))}</td></tr><tr><td class="k">${esc(t("rsRDate"))}</td><td>${esc(svDt(svToday()))}</td></tr><tr><td class="k">${esc(t("rsSite"))}</td><td id="svA4Site">${esc(site||"—")}</td></tr></table></div></div>
  <h2>${esc(t("rsSum"))}</h2><div class="sum"><div><span class="mk m-r"></span>${esc(t("rsOver"))}&nbsp;<b>${cnt[0]}</b></div><div><span class="mk m-a"></span>${esc(t("rsSoon"))}&nbsp;<b>${cnt[1]}</b></div><div><span class="mk m-g"></span>${esc(t("rsOk"))}&nbsp;<b>${cnt[2]}</b></div><div>${esc(t("rsTotU"))}&nbsp;<b>${S.length}</b></div></div>
  <h2>${esc(t("rsSec2"))}</h2><table class="t" id="svA4St"><thead><tr><th>${esc(t("rsUnit"))}</th><th>${esc(t("rsDesc"))}</th><th>${esc(t("rsBasis"))}</th><th class="n">${esc(t("rsLastM"))}</th><th class="n">${esc(t("rsDueAtC"))}</th><th class="n">${esc(t("rsRem"))}</th><th>${esc(t("rsStat"))}</th></tr></thead><tbody>
@@ -839,6 +904,7 @@ Object.assign(window.TMC,{svStats:svStats,svDone:svDone,svRange:svRange,svRp:()=
 .svH{font-size:21px;font-weight:800;color:#1B7F3B;margin:18px 2px 10px}.svIt{display:flex;background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:10px;overflow:hidden}.svIt .bar{width:14px;flex:none}.svIt .in{padding:12px 14px;flex:1;min-width:0}.svIt .top{display:flex;justify-content:space-between;align-items:center;gap:6px}.svIt .v{font-size:22px;font-weight:800}.svIt .vn{font-size:15px;color:#475569}.svIt .pill{display:inline-block;border-radius:999px;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;white-space:nowrap}.svIt .left{font-size:26px;font-weight:900;margin:6px 0 2px}.svIt .meta{font-size:16px;color:#334155}
 .svPer{display:grid;grid-template-columns:1fr 1fr;gap:8px}.svPer button{margin:0;min-height:56px;font-weight:800}.svPer button.on{background:#1B7F3B;color:#fff;border-color:#1B7F3B}.svDn{border-left:6px solid #1B7F3B;background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:12px 14px;margin-bottom:10px}.svDn .r1{display:flex;justify-content:space-between;font-weight:800;font-size:20px}.svDn .r2{font-size:16px;color:#334155;margin-top:4px}.svTot{background:#CDE3D4;color:#1B7F3B;border-radius:12px;padding:12px 14px;font-weight:800;font-size:18px;margin:4px 0 10px}.svRep .rpAct{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.svRep .rpAct button{margin:0;min-height:60px;font-size:19px;font-weight:800}.svRep .rpXls{background:#1B7F3B;color:#fff}.svFoot{font-size:14px;color:#475569;text-align:center;margin:14px 0 8px}.svIt[data-g="0"]{border-left:6px solid #991B1B}.svIt[data-g="1"]{border-left:6px solid #B45309}.svIt[data-g="2"]{border-left:6px solid #0B3D1E}.svIt[data-g="3"]{border-left:6px solid #94a3b8}.svNotes{width:100%;font-size:17px;min-height:80px}#svPrint{display:none}`;document.head.appendChild(st)})();
 
+let svW=null;const svWfor=f=>{if(!svW||svW.f!==String(f)){svW=Object.assign(wlNew(),{f:String(f)});const d=formDraftGet("sv_"+f);if(d){if(d.W)svW=Object.assign(wlNew(),d.W,{f:String(f)});svW._d=d}}return svW};
 function workHTML(u){
   const V=svVeh(),v=V.find(x=>String(x.fleet)===svSel),ed=canKind("s","add");
   let top=`<div class="box"><h2>${esc(t("svT"))}</h2><p class="hint">${esc(t("svPick"))}</p>${svListHTML()}</div>`;
@@ -847,15 +913,16 @@ function workHTML(u){
   if(v&&mnMode==="list"&&canKind("m","view"))return mnListHTML(u,v);
   if(v&&jcMode==="new"&&jcD&&jcD.fleet===String(v.fleet)&&canKind("jc","add"))return jcFormHTML(u,v);
   if(v&&jcMode==="list"&&canKind("jc","view"))return jcListHTML(u,v);
-  if(v&&!ed&&(canKind("jc","view")||canKind("jc","add")||canKind("m","view")||canKind("m","add"))){top=`<div class="box" id="svEd"><h2>${esc(v.fleet)} ${esc(v.name||"")}</h2>${jcBtns(v)}${mnBtns(v)}<button type="button" class="sec" id="svBack">${esc(t("back"))}</button></div>`;svSel=String(v.fleet)}
-  if(v&&ed){const p=svPlan(v.fleet)||{},un=p.unit||svDefUnit(v);
-    top=`<div class="box" id="svEd"><h2>${esc(v.fleet)} ${esc(v.name||"")}</h2>${jcBtns(v)}${mnBtns(v)}<p style="font-size:20px">${esc(t("svNow"))}: <b>${esc(v.reading==null?"-":v.reading)}</b> <span class="hint">(${esc(t("svFrom"))} ${esc(v.day||"")})</span></p>
+  if(v&&!ed&&(canKind("jc","view")||canKind("jc","add")||canKind("m","view")||canKind("m","add"))){top=`<button type="button" class="sec" id="svBack">${esc(t("back"))}</button><div class="box" id="svEd"><h2>${esc(v.fleet)} ${esc(v.name||"")}</h2>${jcBtns(v)}${mnBtns(v)}</div>`;svSel=String(v.fleet)}
+  if(v&&ed){const _sd=formDraftGet("sv_"+String(v.fleet));if(_sd&&_sd.unit&&!svUnitOverride)svUnitOverride=_sd.unit;const p=svPlan(v.fleet)||{},un=p.unit||svDefUnit(v);
+    top=`<button type="button" class="sec" id="svBack">${esc(t("back"))}</button><div class="box" id="svEd"><h2>${esc(v.fleet)} ${esc(v.name||"")}</h2>${jcBtns(v)}${mnBtns(v)}<p style="font-size:20px">${esc(t("svNow"))}: <b>${esc(v.reading==null?"-":v.reading)}</b> <span class="hint">(${esc(t("svFrom"))} ${esc(v.day||"")})</span></p>
     <h3>${esc(t("svUnit"))}</h3>${[["km","uKm"],["h","uH"],["m","uM"]].map(([k,l])=>`<button type="button" class="${un===k?"":"sec"} svU" data-u="${k}" style="min-height:64px;font-size:20px">${esc(t(l))}</button>`).join("")}
     <h3>${esc(un==="m"?t("svDate"):t("svDue"))}</h3><input id="svDue" ${un==="m"?'type="date"':'type="text" inputmode="decimal"'} style="font-size:24px;min-height:64px" value="${esc(p.unit===un?(p.due||""):"")}">
     <h3>${esc(un==="m"?t("svEveryM"):t("svEvery"))}</h3><input id="svEvery" type="text" inputmode="decimal" style="font-size:24px;min-height:64px" value="${esc(svEv(v.fleet,un)||"")}"><p class="hint">${esc(t("svAuto"))}</p>
     <label class="permT" style="min-height:64px;font-size:20px"><span>${esc(t("svDoneQ"))}</span><input type="checkbox" id="svDone" style="width:32px;height:32px"></label>
-    <h3>${esc(t("svNote"))}</h3><input id="svNote" type="text" style="font-size:20px;min-height:56px" autocomplete="off">
-    <p class="err" id="svErr"></p><button type="button" id="svSave" style="min-height:72px;font-size:22px">${esc(t("svSave"))}</button><button type="button" class="sec" id="svBack">${esc(t("back"))}</button></div>`;
+    ${wlHTML("sv",svWfor(v.fleet))}
+    <h3><label for="svNote">${esc(t("wlNote"))}</label></h3><input id="svNote" type="text" style="font-size:20px;min-height:56px" autocomplete="off">
+    <p class="err" id="svErr"></p><button type="button" id="svSave" style="min-height:72px;font-size:22px">${esc(t("svSave"))}</button></div>`;
     svSel=String(v.fleet);window.TMC.svUnit=un}
   const notes=all("x").sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const tools=[can("reports")?`<button type="button" class="sec" id="exRep">${esc(t("repT"))}</button>`:"",can("export")?`<button type="button" class="sec" id="exExp">${esc(t("expT"))}</button>`:""].join("");
@@ -868,17 +935,20 @@ function bindSvList(){document.querySelectorAll(".svV").forEach(b=>b.onclick=()=
 window.TMC.bindHomeExtra=bindSvList;
 function bindWork(u){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};bindSvList();
+  if(svW&&svW._d){const d=svW._d;delete svW._d;if($("svDue")&&d.due!=null)$("svDue").value=d.due;if($("svEvery")&&d.every!=null)$("svEvery").value=d.every;if($("svNote")&&d.note!=null)$("svNote").value=d.note;if($("svDone"))$("svDone").checked=!!d.done}
+
   document.querySelectorAll(".svU").forEach(b=>b.onclick=()=>{const p=svPlan(svSel)||{};window.TMC.svUnit=b.dataset.u;const tmp=Object.assign({},p,{unit:b.dataset.u,due:p.unit===b.dataset.u?p.due:""});window.TMC.svTmp=tmp;svUnitOverride=b.dataset.u;render()});
-  on("svBack",()=>{svSel="";jcMode="";jcD=null;mnMode="";mnD=null;render()});bindJob(u);bindMn(u);
+  on("svBack",()=>{svW=null;svSel="";jcMode="";jcD=null;mnMode="";mnD=null;render()});bindJob(u);bindMn(u);if(svW&&svW.f===svSel&&$("svWL"))bindWl("sv",svW);
   on("svSave",()=>{const un=window.TMC.svUnit,veh=svVeh().find(x=>String(x.fleet)===svSel)||{},evS=($("svEvery")?$("svEvery").value.trim():""),ev=evS===""?"":Number(evS),done=!!($("svDone")&&$("svDone").checked),note=$("svNote")?$("svNote").value.trim():"";let v=$("svDue").value.trim();
     const bad=()=>{const e=$("svErr");e.textContent=t("svBad");e.style.display="block"};
     if(evS!==""&&!(isFinite(ev)&&ev>0))return bad();
     if(v===""&&ev){if(un==="m")v=svAddM(svToday(),ev);else{const r=Number(veh.reading);if(veh.reading===""||veh.reading==null||!isFinite(r))return bad();v=String(Math.round((r+ev)*10)/10)}}
     if(un==="m"?!/^\d{4}-\d{2}-\d{2}$/.test(v):!isFinite(Number(v))||v==="")return bad();
     const rec={id:"s"+Date.now(),fleet:svSel,unit:un,due:un==="m"?v:Number(v),by:u.name,at:new Date().toISOString()};
-    if(ev)rec.every=ev;if(note)rec.note=note;if(done){rec.done=true;rec.meter=veh.reading==null?"":veh.reading;rec.mu=svDefUnit(veh)}
-    if(put("s",rec.id,rec)!==false){svSel="";svUnitOverride="";tab="home";render()}});
-  on("exAdd",()=>{const v=$("exTxt").value.trim();if(!v)return;const id="x"+Date.now();put("x",id,{id:id,text:v,by:u.name,at:new Date().toISOString()});draftClear("exTxt");render()});
+    wlGrab("sv",svW);const WL=svW&&svW.f===svSel?wlFinal(svW):[];
+    if(ev)rec.every=ev;if(WL.length){rec.note=wlTxt(WL,note);rec.wl=WL;rec.wnote=note}else if(note)rec.note=note;if(done){rec.done=true;rec.meter=veh.reading==null?"":veh.reading;rec.mu=svDefUnit(veh)}
+    if(put("s",rec.id,rec)!==false){formDraftDrop("sv_"+svSel);svW=null;svSel="";svUnitOverride="";afterSave(true)}});
+  on("exAdd",()=>{const v=$("exTxt").value.trim();if(!v)return;const id="x"+Date.now();if(put("x",id,{id:id,text:v,by:u.name,at:new Date().toISOString()})===false)return;draftClear("exTxt");afterSave(true)});
   const srv=a=>{const o=$("exOut");api({action:a,token:sTok()||undefined,code:sTok()?undefined:(sCode()||undefined)}).then(j=>{if(j.ok&&a==="report")o.innerHTML=reportHTML(t("repT").replace("📊 ",""),Object.entries(j.counts||{}));else o.textContent=j.ok?(j.rows||[]).length+" rows":t("noAccess")}).catch(()=>{o.textContent=t("ncT")})};
   on("exRep",()=>srv("report"));on("exExp",()=>srv("export"));
   bindFix();
@@ -945,21 +1015,21 @@ function stCard(p){const s=stStock(p.id),low=s<stMinOf(p);
  <div class="nm">${esc(p.name)}</div><div class="q"><b class="stQn">${esc(svNum(s))}</b> ${esc(p.unit||"")} <span class="hint">${esc(t("stIn"))}</span> · ${esc(t("stMinS"))} <b class="stMn">${esc(svNum(stMinOf(p)))}</b></div><div class="stVh${ptVeh(p)?"":" all"}">${ptVeh(p)?"🚚":"🌐"} ${esc(ptVehTxt(p))}</div>${fixedNote(p)}
  ${canFix()?`<button type="button" class="fixB stPFix" data-pfix="${esc(p.id)}">${esc(t("fix"))}</button>`:""}${canKind("sc","add")?`<button type="button" class="sec stFixB" data-scp="${esc(p.id)}">${esc(t("stFix"))}</button>`:""}</div>`}
 const stIn=(id,lab,typ,extra)=>`<h3><label for="${id}">${esc(t(lab))}</label></h3><input id="${id}" type="text"${typ==="n"?' inputmode="decimal"':""} autocomplete="off" spellcheck="false" style="font-size:22px;min-height:60px"${extra||""}>`;
-function stAddHTML(){return `<div class="box" id="stAdd"><h2>${esc(t("stAdd"))}</h2>${stIn("pPn","stPn")}${stIn("pName","stName")}${stIn("pUnit","stUnit","",' list="pUnits" value="pcs"')}<datalist id="pUnits"><option value="pcs"><option value="L"><option value="kg"><option value="m"><option value="set"></datalist>${stIn("pQty","stQty","n")}${stIn("pMin","stMin","n")}${pvTicksHTML(stFv?[stFv]:undefined)}
- <p class="err" id="pErr"></p><button type="button" class="stBig stGreen" id="pSave">${esc(t("stSave"))}</button><button type="button" class="sec" id="stBack">${esc(t("back"))}</button></div>`}
+function stAddHTML(){return `<button type="button" class="sec" id="stBack">${esc(t("back"))}</button><div class="box" id="stAdd"><h2>${esc(t("stAdd"))}</h2>${stIn("pPn","stPn")}${stIn("pName","stName")}${stIn("pUnit","stUnit","",' list="pUnits" value="pcs"')}<datalist id="pUnits"><option value="pcs"><option value="L"><option value="kg"><option value="m"><option value="set"></datalist>${stIn("pQty","stQty","n")}${stIn("pMin","stMin","n")}${pvTicksHTML(stFv?[stFv]:undefined)}
+ <p class="err" id="pErr"></p><button type="button" class="stBig stGreen" id="pSave">${esc(t("stSave"))}</button></div>`}
 function stOrdHTML(u){const O=stOrder();
- return `<div class="box stOrdBox" id="stOrd"><h2 class="stRedH">${esc(t("stOrdT"))}</h2>${O.length?`<table class="stTbl" id="stOrdT"><thead><tr><th>${esc(t("stPn"))}</th><th>${esc(t("stName"))}</th><th class="vh">${esc(t("pvCol"))}</th><th class="n">${esc(t("stIn"))}</th><th class="n">${esc(t("stMinS"))}</th><th class="n">${esc(t("stOrdQ"))}</th></tr></thead><tbody>${O.map(p=>{const s=stStock(p.id);return `<tr data-pid="${esc(p.id)}"><td><b>${esc(p.pn)}</b></td><td>${esc(p.name)}</td><td class="vh">${esc(ptVehTxt(p))}</td><td class="n">${esc(svNum(s))} ${esc(p.unit||"")}</td><td class="n">${esc(svNum(stMinOf(p)))}</td><td class="n"><b>${esc(svNum(stR(stMinOf(p)-s)))}</b></td></tr>`}).join("")}</tbody></table>`:`<p class="hint" id="stOrdNone">${esc(t("stOrdNone"))}</p>`}
- ${O.length&&canXlsU(u)?`<button type="button" class="stBig stGreen" id="stXls">${esc(t("stXls"))}</button>`:""}<button type="button" class="sec" id="stBack">${esc(t("back"))}</button></div>`}
+ return `<button type="button" class="sec" id="stBack">${esc(t("back"))}</button><div class="box stOrdBox" id="stOrd"><h2 class="stRedH">${esc(t("stOrdT"))}</h2>${O.length?`<table class="stTbl" id="stOrdT"><thead><tr><th>${esc(t("stPn"))}</th><th>${esc(t("stName"))}</th><th class="vh">${esc(t("pvCol"))}</th><th class="n">${esc(t("stIn"))}</th><th class="n">${esc(t("stMinS"))}</th><th class="n">${esc(t("stOrdQ"))}</th></tr></thead><tbody>${O.map(p=>{const s=stStock(p.id);return `<tr data-pid="${esc(p.id)}"><td><b>${esc(p.pn)}</b></td><td>${esc(p.name)}</td><td class="vh">${esc(ptVehTxt(p))}</td><td class="n">${esc(svNum(s))} ${esc(p.unit||"")}</td><td class="n">${esc(svNum(stMinOf(p)))}</td><td class="n"><b>${esc(svNum(stR(stMinOf(p)-s)))}</b></td></tr>`}).join("")}</tbody></table>`:`<p class="hint" id="stOrdNone">${esc(t("stOrdNone"))}</p>`}
+ ${O.length&&canXlsU(u)?`<button type="button" class="stBig stGreen" id="stXls">${esc(t("stXls"))}</button>`:""}</div>`}
 function stOrdXlsx(){const O=stOrder(),R=[[{v:C.NAME+" – "+t("stOrdT").replace("🛒 ",""),s:"title"}],[t("rsRDate"),{v:jcDMY(svToday()),s:"bold"}],[t("rsSite"),{v:svSite()||"—",s:"bold"}],[],[t("stPn"),t("stName"),t("pvCol"),t("rsUnit"),t("stIn"),t("stMinS"),t("stOrdQ")].map(v=>({v:v,s:"h"}))],a=R.length+1;
  O.forEach((p,i)=>{const st=i%2?"a":"b",s=stStock(p.id);R.push([{v:String(p.pn),s:st},{v:String(p.name),s:st},{v:ptVehTxt(p),s:st},{v:String(p.unit||""),s:st},{v:s,s:st},{v:stMinOf(p),s:st},{v:stR(stMinOf(p)-s),s:st}])});
  const b=R.length;R.push([{v:t("stTotO"),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:stR(O.reduce((x,p)=>x+stMinOf(p)-stStock(p.id),0)),s:"t",f:`SUM(G${a}:G${b})`}]);
  R.push([],[t("rsPrintedBy")+" "+((me()||{}).name||"")+" · "+svStamp()]);
  return {name:(C.SHORT+" "+t("stOrdQ")+" "+svToday()).replace(/[\\\/:*?"<>|]/g," ")+".xlsx",blob:XL.book(t("stOrdQ"),R,[16,28,22,10,12,12,14],C.REPORT_COLOR),rows:R}}
 function stLogHTML(){const G=all("sc").slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
- return `<div class="box" id="scLog"><h2>${esc(t("stLog"))}</h2>${G.length?G.map(c=>`<div class="scIt" data-pid="${esc(c.pid)}"><div class="r1"><span>${esc(c.pn)} ${esc(c.name)}</span><span>${esc(chadDT(c.at))}</span></div><div class="r2">${esc(t("stOld"))} <b>${esc(svNum(c.old))}</b> → ${esc(t("stNew"))} <b>${esc(svNum(c.new))}</b> (${+c.delta>0?"+":""}${esc(svNum(c.delta))})</div><div class="r3">📝 ${esc(c.reason)}</div><div class="hint">${esc(t("rsBy"))}: ${esc(c.by)}</div></div>`).join(""):`<p class="hint">${esc(t("stLogNone"))}</p>`}<button type="button" class="sec" id="stBack">${esc(t("back"))}</button></div>`}
+ return `<button type="button" class="sec" id="stBack">${esc(t("back"))}</button><div class="box" id="scLog"><h2>${esc(t("stLog"))}</h2>${G.length?G.map(c=>`<div class="scIt" data-pid="${esc(c.pid)}"><div class="r1"><span>${esc(c.pn)} ${esc(c.name)}</span><span>${esc(chadDT(c.at))}</span></div><div class="r2">${esc(t("stOld"))} <b>${esc(svNum(c.old))}</b> → ${esc(t("stNew"))} <b>${esc(svNum(c.new))}</b> (${+c.delta>0?"+":""}${esc(svNum(c.delta))})</div><div class="r3">📝 ${esc(c.reason)}</div><div class="hint">${esc(t("rsBy"))}: ${esc(c.by)}</div></div>`).join(""):`<p class="hint">${esc(t("stLogNone"))}</p>`}</div>`}
 function stFixHTML(pid){const p=stPart(pid);if(!p){stMode="";return storeHTML(me())}const s=stStock(p.id);
- return `<div class="box" id="scForm"><h2>${esc(t("stFixT"))}</h2><p style="font-size:20px"><b>${esc(p.pn)}</b> ${esc(p.name)}</p><p style="font-size:20px">${esc(t("stNow"))}: <b id="scOld">${esc(svNum(s))}</b> ${esc(p.unit||"")}</p>
- ${stIn("scNew","stReal","n")}${stIn("scWhy","stWhy","",' maxlength="200"')}<p class="err" id="scErr"></p><button type="button" class="stBig stGreen" id="scSave">${esc(t("stFixSave"))}</button><button type="button" class="sec" id="stBack">${esc(t("back"))}</button></div>`}
+ return `<button type="button" class="sec" id="stBack">${esc(t("back"))}</button><div class="box" id="scForm"><h2>${esc(t("stFixT"))}</h2><p style="font-size:20px"><b>${esc(p.pn)}</b> ${esc(p.name)}</p><p style="font-size:20px">${esc(t("stNow"))}: <b id="scOld">${esc(svNum(s))}</b> ${esc(p.unit||"")}</p>
+ ${stIn("scNew","stReal","n")}${stIn("scWhy","stWhy","",' maxlength="200"')}<p class="err" id="scErr"></p><button type="button" class="stBig stGreen" id="scSave">${esc(t("stFixSave"))}</button></div>`}
 const errSet=(id,m)=>{const e=$(id);if(e){e.textContent=m;e.style.display="block"}return false};
 const numOk=x=>String(x).trim()!==""&&isFinite(Number(String(x).replace(",",".")))&&Number(String(x).replace(",","."))>=0;
 const numV=x=>Number(String(x).replace(",","."));
@@ -989,42 +1059,88 @@ function bindStore(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
    fix("pt",id,"name",nm);if(String(stMinOf(R["pt:"+id].data))!==String(numV(ms)))fix("pt",id,"min",numV(ms));
    const ov=ptVeh(R["pt:"+id].data),nv=veh[0]===PV_ALL?null:veh;if(String(ov)!==String(nv))fix("pt",id,"veh",veh);x();render()}})}
 window.TMC.appViews={store:{html:storeHTML,bind:bindStore}};
+/* ---- v15 SAMPLE (held, not published): WORK LINES on every service record (Set service, Job card, Maintenance / Repair).
+   Johan 28 Nov 05:18: pick what was done from a drop-down list, the same as Purchases "add item"; several lines per job, each line
+   its own card with ✏️ (edit) and 🗑️ (delete); anyone can type a new item and it is kept in the shared list; a note box stays.
+   kind "wi" = shared work-item list {id,name,by,at} (added when a record with a new item is saved; never changed, never mixed with other apps).
+   Records keep their old text field (jc.work / m.notes / s.note) = the lines written out + the note, so old records, reports, the A4
+   job card and the Sheet read the same as before. New records also carry wl:[{n,d}] (the lines) and wnote (the note on its own). */
+Object.assign(T.en,{wlH:"🔧 Work done",wlItem:"Work item",wlItemP:"Type or pick from the list",wlDet:"Detail (optional)",wlAdd:"➕ Add work line",wlUpd:"💾 Update line",wlCancel:"Cancel",wlNone:"No work lines yet. Pick or type an item, then tap Add.",wlNewI:"New item – it is added to the list when you save.",wlNeed:"Type or pick a work item first.",wlEd:"Edit line",wlDel:"Delete line",wlDelOk:"Work line removed.",wlNote:"📝 Notes (extra detail)"});
+Object.assign(T.fr,{wlH:"🔧 Travaux effectués",wlItem:"Travail",wlItemP:"Tapez ou choisissez dans la liste",wlDet:"Détail (facultatif)",wlAdd:"➕ Ajouter une ligne",wlUpd:"💾 Mettre à jour la ligne",wlCancel:"Annuler",wlNone:"Aucune ligne de travail. Choisissez ou tapez un travail, puis touchez Ajouter.",wlNewI:"Nouveau travail – il sera ajouté à la liste à l’enregistrement.",wlNeed:"Tapez ou choisissez d’abord un travail.",wlEd:"Modifier la ligne",wlDel:"Supprimer la ligne",wlDelOk:"Ligne de travail supprimée.",wlNote:"📝 Notes (détails en plus)"});
+Object.assign(T.ar,{wlH:"🔧 الأعمال المنجزة",wlItem:"العمل",wlItemP:"اكتب أو اختر من القائمة",wlDet:"تفاصيل (اختياري)",wlAdd:"➕ إضافة سطر عمل",wlUpd:"💾 تحديث السطر",wlCancel:"إلغاء",wlNone:"لا توجد أسطر عمل بعد. اختر أو اكتب عملاً ثم اضغط إضافة.",wlNewI:"عمل جديد – سيُضاف إلى القائمة عند الحفظ.",wlNeed:"اكتب أو اختر عملاً أولاً.",wlEd:"تعديل السطر",wlDel:"حذف السطر",wlDelOk:"تم حذف سطر العمل.",wlNote:"📝 ملاحظات (تفاصيل إضافية)"});
+const wiKey=x=>String(x==null?"":x).trim().toLowerCase().replace(/\s+/g," ");
+function wiStarter(){const L={en:["Oil change","Oil filter","Air filter","Fuel filter","Hydraulic filter","Greasing","Tyre check","Brake check","Battery check","Coolant top-up","Belt check","Wash"],fr:["Vidange","Filtre à huile","Filtre à air","Filtre à gasoil","Filtre hydraulique","Graissage","Contrôle pneus","Contrôle freins","Contrôle batterie","Appoint liquide","Contrôle courroie","Lavage"],ar:["تغيير الزيت","فلتر الزيت","فلتر الهواء","فلتر الوقود","الفلتر الهيدروليكي","تشحيم","فحص الإطارات","فحص الفرامل","فحص البطارية","تعبئة سائل التبريد","فحص السير","غسيل"]};return L[lang]||L.en}
+function wiList(){const m={};wiStarter().forEach(n=>{const k=wiKey(n);if(k&&!m[k])m[k]=n});all("wi").forEach(r=>{const k=wiKey(r&&r.name);if(k&&!m[k])m[k]=String(r.name).trim().replace(/\s+/g," ")});return Object.values(m).sort((a,b)=>a.localeCompare(b))}
+function wiSave(L,u){const have=new Set(all("wi").map(r=>wiKey(r&&r.name)).filter(Boolean)),ts=Date.now();(L||[]).forEach((l,i)=>{const k=wiKey(l.n);if(k&&!have.has(k)){have.add(k);const id="wi"+ts+"_"+i;put("wi",id,{id:id,name:String(l.n).trim().replace(/\s+/g," "),by:u.name,at:new Date(ts).toISOString()})}})}
+const wlTxt=(L,note)=>[...(L||[]).map(l=>"• "+l.n+(l.d?" – "+l.d:"")),note||""].filter(Boolean).join("\n");
+const wlNew=()=>({wl:[],e:-1,n:"",d:""});
+function wlGrab(p,W){if(!W)return;const n=$(p+"WlN"),d=$(p+"WlD");if(n)W.n=n.value;if(d)W.d=d.value}
+/* lines to save: the cards + anything still typed in the item box (so nothing typed is lost) */
+function wlFinal(W){const L=W.wl.slice(),nm=String(W.n||"").trim().replace(/\s+/g," ");if(nm){const hit=wiList().find(x=>wiKey(x)===wiKey(nm)),l={n:hit||nm,d:String(W.d||"").trim()};if(W.e>=0&&W.e<L.length)L[W.e]=l;else L.push(l)}return L}
+function wlLinesHTML(W){return W.wl.length?W.wl.map((l,i)=>`<div class="item wlIt${W.e===i?" on":""}" data-i="${i}"><div style="flex:1;min-width:0"><b>${esc(l.n)}</b>${l.d?`<br><small>${esc(l.d)}</small>`:""}</div><div class="act"><button type="button" class="sec wlEd" data-i="${i}" title="${esc(t("wlEd"))}" aria-label="${esc(t("wlEd"))}">✏️</button><button type="button" class="pdel wlRm" data-i="${i}" title="${esc(t("wlDel"))}" aria-label="${esc(t("wlDel"))}">🗑️</button></div></div>`).join(""):`<p class="hint wlNo">${esc(t("wlNone"))}</p>`}
+function wlHTML(p,W){return `<div class="wlBox" id="${p}WL"><h3>${esc(t("wlH"))}</h3>
+ <label for="${p}WlN">${esc(t("wlItem"))}</label><div class="pick"><input id="${p}WlN" autocomplete="off" spellcheck="true" autocapitalize="sentences" placeholder="${esc(t("wlItemP"))}" value="${esc(W.n)}"><div class="sug" id="${p}WlSug"></div></div><small class="wlHint" id="${p}WlHint"></small>
+ <label for="${p}WlD">${esc(t("wlDet"))}</label><input id="${p}WlD" autocomplete="off" spellcheck="true" autocapitalize="sentences" value="${esc(W.d)}">
+ <p class="err" id="${p}WlErr"></p><button type="button" class="stGreen wlAddB" id="${p}WlAdd">${esc(t(W.e>=0?"wlUpd":"wlAdd"))}</button><button type="button" class="sec" id="${p}WlCx" style="${W.e>=0?"":"display:none"}">${esc(t("wlCancel"))}</button>
+ <div class="wlL" id="${p}WlL">${wlLinesHTML(W)}</div></div>`}
+function bindWl(p,W){const n=$(p+"WlN"),d=$(p+"WlD"),sg=$(p+"WlSug"),hint=$(p+"WlHint");if(!n||!W)return;
+ const show=()=>{W.n=n.value;const q=wiKey(n.value),L=wiList(),m=L.filter(x=>wiKey(x).includes(q));
+  sg.innerHTML=m.map(x=>`<div data-n="${esc(x)}"><span>${esc(x)}</span></div>`).join("");sg.style.display=m.length&&document.activeElement===n?"block":"none";
+  hint.textContent=q&&!m.length?t("wlNewI"):""};
+ n.onfocus=n.oninput=show;n.onblur=()=>setTimeout(()=>{if(document.activeElement!==n)sg.style.display="none"},200);
+ sg.onmousedown=ev=>{const x=ev.target.closest("[data-n]");if(x){ev.preventDefault();n.value=x.dataset.n;W.n=n.value;sg.style.display="none";hint.textContent="";d.focus()}};
+ d.oninput=()=>{W.d=d.value};
+ const paint=()=>{$(p+"WlL").innerHTML=wlLinesHTML(W);$(p+"WlAdd").textContent=t(W.e>=0?"wlUpd":"wlAdd");$(p+"WlCx").style.display=W.e>=0?"":"none";n.value=W.n;d.value=W.d;hint.textContent="";rows()};
+ const rows=()=>{document.querySelectorAll("#"+p+"WlL .wlEd").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,l=W.wl[i];if(!l)return;W.e=i;W.n=l.n;W.d=l.d||"";paint();n.scrollIntoView({block:"center"})});
+  document.querySelectorAll("#"+p+"WlL .wlRm").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!W.wl[i])return;W.wl.splice(i,1);if(W.e===i){W.e=-1;W.n="";W.d=""}else if(W.e>i)W.e--;paint();toast(t("wlDelOk"))})};
+ $(p+"WlAdd").onclick=()=>{const nm=n.value.trim().replace(/\s+/g," ");if(!nm){errSet(p+"WlErr",t("wlNeed"));return}$(p+"WlErr").style.display="none";
+  const hit=wiList().find(x=>wiKey(x)===wiKey(nm)),l={n:hit||nm,d:d.value.trim()};if(W.e>=0&&W.e<W.wl.length)W.wl[W.e]=l;else W.wl.push(l);wiSave([l],me());W.e=-1;W.n="";W.d="";paint()};
+ $(p+"WlCx").onclick=()=>{W.e=-1;W.n="";W.d="";paint()};
+ rows()}
+(()=>{const st=document.createElement("style");st.textContent=`.wlBox{margin:4px 0 10px}.wlBox h3{margin:14px 0 2px}.wlBox .pick{position:relative}.wlBox .sug{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 16px #0003;z-index:5;max-height:260px;overflow:auto;display:none}.wlBox .sug div{padding:14px 12px;font-size:17px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between}.wlBox .sug div:active{background:#dcfce7}.wlBox .sug small{color:#64748b}
+.wlHint{display:block;color:#1B7F3B;font-weight:600;font-size:14px}.wlBox .wlAddB{min-height:58px;font-size:19px;font-weight:700;margin-top:10px}
+.wlIt{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-inline-start:6px solid #1B7F3B;border-radius:14px;box-shadow:0 1px 3px #0002;padding:10px 10px 10px 12px;margin:8px 0}.wlIt.on{background:#f0fdf4;border-color:#1B7F3B}.wlIt b{font-size:18px;overflow-wrap:anywhere}.wlIt small{color:#64748b;font-size:15px;overflow-wrap:anywhere}
+.wlIt .act{display:flex;flex:none}.wlIt .act button{width:48px;min-height:56px;margin:0 2px;padding:0;font-size:18px}.wlIt .pdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:10px}
+.jw,.jcIt .r3,#jcA4W,.svDn .r2{white-space:pre-line}`;document.head.appendChild(st)})();
 /* ---- v12 MAINTENANCE / REPAIR (not a service). kind "m" = {id,type,fleet,name,date,meter,mu,qty,cost,notes,by,user,at,p (photo id via phKeep)}
    Does NOT write kind "s", does NOT restart next-service countdown, does NOT change parts stock. Photos use VER 9 Drive queue (same as Fuel/Purchases). */
 let mnMode="",mnD=null;
 const MN_TYPES=[["tyres","mnTyres"],["battery","mnBattery"],["repair","mnRepair"],["other","mnOther"]];
 const mnTypeTxt=tp=>{const x=MN_TYPES.find(a=>a[0]===tp);return x?t(x[1]).replace(/^[^ ]+ /,"") : tp};
 const mnRecs=f=>all("m").filter(r=>String(r.fleet)===String(f)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.at).localeCompare(String(a.at)));
-function mnStart(u,v,tp){mnD={fleet:String(v.fleet),name:v.name||"",type:tp,date:svToday(),qty:"",cost:"",notes:"",by:u.name,p:"",pData:""}}
+function mnStart(u,v,tp){const d=formDraftGet("mn_"+String(v.fleet)+"_"+tp);if(d){mnD=d;mnD.fleet=String(v.fleet);mnD.type=tp;if(!mnD.W)mnD.W=wlNew();return}mnD={fleet:String(v.fleet),name:v.name||"",type:tp,date:svToday(),qty:"",cost:"",notes:"",by:u.name,p:"",pData:"",W:wlNew()}}
 function mnBtns(v){const n=mnRecs(v.fleet).length;return `<div class="jcBtns" id="mnBtns">${canKind("m","add")?`<button type="button" class="stBig stGreen" id="mnNewB">${esc(t("mnNew"))}</button>`:""}${canKind("m","view")?`<button type="button" class="sec stBig" id="mnListB">${esc(t("mnList"))} (${n})</button>`:""}</div>`}
-function mnPickHTML(u,v){return `<div class="box" id="mnPick"><h2>${esc(t("mnT"))}</h2><p class="hint">${esc(v.fleet)} ${esc(v.name||"")}</p><p class="hint">${esc(t("mnPick"))}</p><p class="hint">${esc(t("mnHint"))}</p>${MN_TYPES.map(([k,l])=>`<button type="button" class="stBig stGreen mnType" data-t="${k}">${esc(t(l))}</button>`).join("")}<button type="button" class="sec" id="mnBack">${esc(t("back"))}</button></div>`}
+function mnPickHTML(u,v){return `<button type="button" class="sec" id="mnBack">${esc(t("back"))}</button><div class="box" id="mnPick"><h2>${esc(t("mnT"))}</h2><p class="hint">${esc(v.fleet)} ${esc(v.name||"")}</p><p class="hint">${esc(t("mnPick"))}</p><p class="hint">${esc(t("mnHint"))}</p>${MN_TYPES.map(([k,l])=>`<button type="button" class="stBig stGreen mnType" data-t="${k}">${esc(t(l))}</button>`).join("")}</div>`}
 function mnFormHTML(u,v){const D=mnD,meter=jcHasM(v)?svNum(v.reading)+" "+svU(svDefUnit(v)):"—";
- return `<div class="box" id="mnForm"><h2>${esc(t("mnT"))}</h2>
+ return `<button type="button" class="sec" id="mnBack">${esc(t("back"))}</button><div class="box" id="mnForm"><h2>${esc(t("mnT"))}</h2>
  <div class="jcRow"><span class="k">${esc(t("jcVeh"))}</span><b>${esc(v.fleet)} ${esc(v.name||"")}</b></div>
  <div class="jcRow"><span class="k">${esc(t("rsType"))}</span><b>${esc(t(MN_TYPES.find(a=>a[0]===D.type)[1]))}</b></div>
  <div class="jcRow"><span class="k">${esc(t("jcMeter"))}</span><b>${esc(meter)}</b></div>
  <h3><label for="mnDate">${esc(t("jcDate"))}</label></h3><div class="jcDW"><div id="mnDateTx" class="jcDTx" aria-hidden="true">📅 ${esc(jcDMY(D.date))}</div><input id="mnDate" type="date" max="${esc(svToday())}" value="${esc(D.date)}"></div>
  <h3><label for="mnQty">${esc(t("mnQty"))}</label></h3><input id="mnQty" type="text" inputmode="decimal" value="${esc(D.qty)}" style="font-size:24px;min-height:64px">
  <h3><label for="mnCost">${esc(t("mnCost"))}</label></h3><input id="mnCost" type="text" inputmode="decimal" value="${esc(D.cost)}" style="font-size:22px;min-height:60px">
- <h3><label for="mnNotes">${esc(t("mnNotes"))}</label></h3><textarea id="mnNotes" rows="3" spellcheck="true" autocapitalize="sentences" style="font-size:20px">${esc(D.notes)}</textarea>
+ ${wlHTML("mn",D.W||(D.W=wlNew()))}
+ <h3><label for="mnNotes">${esc(t("wlNote"))}</label></h3><textarea id="mnNotes" rows="3" spellcheck="true" autocapitalize="sentences" style="font-size:20px">${esc(D.notes)}</textarea>
  <h3><label for="mnBy">${esc(t("jcBy"))}</label></h3><input id="mnBy" type="text" autocomplete="off" value="${esc(D.by)}" style="font-size:22px;min-height:60px">
  <h3>${esc(t("mnPh"))}</h3>${photoHTML("mnPh")}<img id="mnPhImg" class="phPrev" alt="" style="${D.pData?"display:block":"display:none"}"${D.pData?` src="${esc(D.pData)}"`:""}>${D.pData?`<button type="button" class="sec" id="mnPhDel">${esc(t("mnPhDel"))}</button>`:""}
  <p class="hint">${esc(t("mnHint"))}</p>
- <p class="err" id="mnErr"></p><button type="button" class="stBig stGreen" id="mnSave">${esc(t("mnSave"))}</button><button type="button" class="sec" id="mnBack">${esc(t("back"))}</button></div>`}
+ <p class="err" id="mnErr"></p><button type="button" class="stBig stGreen" id="mnSave">${esc(t("mnSave"))}</button></div>`}
 function mnListHTML(u,v){const M=mnRecs(v.fleet);
- return `<div class="box" id="mnList"><h2>${esc(t("mnList"))} – ${esc(v.fleet)} ${esc(v.name||"")}</h2>${canKind("m","add")?`<button type="button" class="stBig stGreen" id="mnNewB">${esc(t("mnNew"))}</button>`:""}
- ${M.length?M.map(r=>`<div class="jcIt" data-m="${esc(r.id)}"><div class="r1"><span>${esc(t(MN_TYPES.find(a=>a[0]===r.type)?MN_TYPES.find(a=>a[0]===r.type)[1]:"mnOther"))}</span><span>${esc(svDt(r.date))}</span></div><div class="r2">${esc(t("mnQty"))}: ${esc(svNum(r.qty))} · ${esc(t("jcMeter"))}: ${esc(r.meter===""||r.meter==null?"—":svNum(r.meter)+" "+svU(r.mu))}</div><div class="r2b">${esc(t("jcBy"))}: ${esc(r.by||"")}${r.cost!==""&&r.cost!=null?` · ${esc(t("mnCost"))}: ${esc(svNum(r.cost))}`:""}</div><div class="r3">${esc(r.notes||"")}</div>${r.p?phBtn(r.p):""}</div>`).join(""):`<p class="hint">${esc(t("mnNone"))}</p>`}
- <button type="button" class="sec" id="mnBack">${esc(t("back"))}</button></div>`}
+ return `<button type="button" class="sec" id="mnBack">${esc(t("back"))}</button><div class="box" id="mnList"><h2>${esc(t("mnList"))} – ${esc(v.fleet)} ${esc(v.name||"")}</h2>${canKind("m","add")?`<button type="button" class="stBig stGreen" id="mnNewB">${esc(t("mnNew"))}</button>`:""}
+ ${M.length?M.map(r=>`<div class="jcIt" data-m="${esc(r.id)}"><div class="r1"><span>${esc(t(MN_TYPES.find(a=>a[0]===r.type)?MN_TYPES.find(a=>a[0]===r.type)[1]:"mnOther"))}</span><span>${esc(svDt(r.date))}</span></div><div class="r2">${esc(t("mnQty"))}: ${esc(svNum(r.qty))} · ${esc(t("jcMeter"))}: ${esc(r.meter===""||r.meter==null?"—":svNum(r.meter)+" "+svU(r.mu))}</div><div class="r2b">${esc(t("jcBy"))}: ${esc(r.by||"")}${r.cost!==""&&r.cost!=null?` · ${esc(t("mnCost"))}: ${esc(svNum(r.cost))}`:""}</div><div class="r3 jw">${esc(r.notes||"")}</div>${r.p?phBtn(r.p):""}</div>`).join(""):`<p class="hint">${esc(t("mnNone"))}</p>`}
+ </div>`}
 function mnGrab(){const D=mnD;if(!D)return;const g=id=>$(id)?$(id).value:null;let x;
- if((x=g("mnDate"))!=null)D.date=x.trim();if((x=g("mnQty"))!=null)D.qty=x.trim();if((x=g("mnCost"))!=null)D.cost=x.trim();if((x=g("mnNotes"))!=null)D.notes=x.trim();if((x=g("mnBy"))!=null)D.by=x.trim()}
+ if((x=g("mnDate"))!=null)D.date=x.trim();if((x=g("mnQty"))!=null)D.qty=x.trim();if((x=g("mnCost"))!=null)D.cost=x.trim();if((x=g("mnNotes"))!=null)D.notes=x.trim();if((x=g("mnBy"))!=null)D.by=x.trim();wlGrab("mn",D.W)}
 function mnSaveFn(u){mnGrab();const D=mnD,v=jcVehNow();if(!D||!v)return;
  if(!/^\d{4}-\d{2}-\d{2}$/.test(D.date)||D.date>svToday()||!numOk(D.qty)||!(+D.qty>=0)||!D.by)return errSet("mnErr",t("mnBad"));
  if(D.cost!==""&&!(numOk(D.cost)&&+D.cost>=0))return errSet("mnErr",t("mnBad"));
  const ts=Date.now(),id="m"+ts,at=new Date(ts).toISOString(),meter=jcHasM(v)?+v.reading:"";
  const pid=D.pData?phKeep(D.pData,"maint "+v.fleet+" "+D.type):"";
- const rec={id:id,type:D.type,fleet:String(v.fleet),name:v.name||"",date:D.date,meter:meter,mu:svDefUnit(v),qty:+D.qty,cost:D.cost===""?"":+D.cost,notes:D.notes,by:D.by,user:u.name,at:at,p:pid};
+ const WL=wlFinal(D.W||wlNew());
+ const rec={id:id,type:D.type,fleet:String(v.fleet),name:v.name||"",date:D.date,meter:meter,mu:svDefUnit(v),qty:+D.qty,cost:D.cost===""?"":+D.cost,notes:WL.length?wlTxt(WL,D.notes):D.notes,by:D.by,user:u.name,at:at,p:pid};
+ if(WL.length){rec.wl=WL;rec.wnote=D.notes}
  if(put("m",id,rec)===false)return;
- mnD=null;mnMode="";toast(t("mnOk"));tab="home";svSel="";jcMode="";render()}
+ formDraftDrop("mn_"+String(v.fleet)+"_"+D.type);mnD=null;mnMode="";toast(t("mnOk"));afterSave(true)}
 function mnInPeriod(f,to){const V={};svVeh().forEach(v=>V[String(v.fleet)]=v);return all("m").filter(r=>V[String(r.fleet)]).map(r=>Object.assign({day:r.date||svDay(r.at),veh:V[String(r.fleet)]},r)).filter(r=>r.day>=f&&r.day<=to).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.at).localeCompare(String(a.at)))}
 function bindMn(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const v=jcVehNow();
  on("mnNewB",()=>{if(v){mnMode="pick";mnD=null;render()}});on("mnListB",()=>{mnMode="list";mnD=null;render()});
@@ -1033,13 +1149,14 @@ function bindMn(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const v=jcV
  on("mnSave",()=>mnSaveFn(u));
  on("mnPhDel",()=>{if(!mnD)return;mnGrab();mnD.pData="";mnD.p="";render()});
  bindPhoto("mnPh",d=>{if(!mnD)return;mnGrab();mnD.pData=d;render()});
+ if(mnD&&mnD.W)bindWl("mn",mnD.W);
  const d=$("mnDate"),tx=$("mnDateTx");if(d&&tx){const paint=()=>{tx.textContent="📅 "+jcDMY(d.value)};d.onchange=d.oninput=paint}}
 
 /* ---- JOB CARD (Work tab → vehicle) ---- */
 let jcMode="",jcD=null,jcJob="";
 const jcVehNow=()=>svVeh().find(x=>String(x.fleet)===svSel);
 const jcHasM=v=>v&&v.reading!=null&&v.reading!==""&&isFinite(+v.reading);
-function jcStart(u,v){const p=svPlan(v.fleet)||{},un=window.TMC.svUnit||p.unit||svDefUnit(v);jcD={fleet:String(v.fleet),date:svToday(),work:"",by:u.name,unit:un,every:svEv(v.fleet,un)||"",parts:[],over:false}}
+function jcStart(u,v){const p=svPlan(v.fleet)||{},un=window.TMC.svUnit||p.unit||svDefUnit(v),d=formDraftGet("jc_"+String(v.fleet));if(d){jcD=d;jcD.fleet=String(v.fleet);if(!jcD.W)jcD.W=wlNew();return}jcD={fleet:String(v.fleet),date:svToday(),work:"",by:u.name,unit:un,every:svEv(v.fleet,un)||"",parts:[],over:false,W:wlNew()}}
 function jcNeed(D){const n={};(D.parts||[]).forEach(l=>{n[l.pid]=stR((n[l.pid]||0)+(+l.qty||0))});return n}
 function jcNegs(D){const n=jcNeed(D);return Object.keys(n).filter(pid=>stStock(pid)-n[pid]<0).map(pid=>({pid:pid,have:stStock(pid),need:n[pid]}))}
 const jcNegTxt=N=>N.map(x=>{const p=stPart(x.pid)||{};return (p.pn||x.pid)+" ("+t("jcHave")+" "+svNum(x.have)+", "+t("jcNeed")+" "+svNum(x.need)+")"}).join("; ");
@@ -1047,39 +1164,41 @@ function jcDue(D,v){const ev=Number(D.every);if(!(ev>0))return "";if(D.unit==="m
 const jcDueTxt=(un,due)=>due===""||due==null?"—":un==="m"?svDt(due):svNum(due)+" "+svU(un);
 const jcJobs=f=>all("jc").filter(j=>String(j.fleet)===String(f)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.at).localeCompare(String(a.at)));
 function jcFormHTML(u,v){const D=jcD,un=D.unit,N=jcNegs(D),P=stParts().filter(p=>ptFor(p,v.fleet)),due=jcDue(D,v);
- return `<div class="box" id="jcForm"><h2>${esc(t("jcT"))}</h2>
+ return `<button type="button" class="sec" id="jcBack">${esc(t("back"))}</button><div class="box" id="jcForm"><h2>${esc(t("jcT"))}</h2>
  <div class="jcRow"><span class="k">${esc(t("jcVeh"))}</span><b id="jcVeh">${esc(v.fleet)} ${esc(v.name||"")}</b></div>
  <div class="jcRow"><span class="k">${esc(t("jcMeter"))}</span><b id="jcMeter">${jcHasM(v)?esc(svNum(v.reading)+" "+svU(svDefUnit(v))):"—"}</b> <span class="hint">(${esc(t("svFrom"))} ${esc(jcDMY(v.day))})</span></div>
  <h3><label for="jcDate">${esc(t("jcDate"))}</label></h3><div class="jcDW"><div id="jcDateTx" class="jcDTx" aria-hidden="true">📅 ${esc(jcDMY(D.date))}</div><input id="jcDate" type="date" max="${esc(svToday())}" value="${esc(D.date)}"></div>
- <h3><label for="jcWork">${esc(t("jcWork"))}</label></h3><textarea id="jcWork" rows="3" spellcheck="true" autocorrect="on" autocapitalize="sentences" style="font-size:20px">${esc(D.work)}</textarea>
+ ${wlHTML("jc",D.W||(D.W=wlNew()))}
+ <h3><label for="jcWork">${esc(t("wlNote"))}</label></h3><textarea id="jcWork" rows="3" spellcheck="true" autocorrect="on" autocapitalize="sentences" style="font-size:20px">${esc(D.work)}</textarea>
  <h3><label for="jcBy">${esc(t("jcBy"))}</label></h3><input id="jcBy" type="text" autocomplete="off" value="${esc(D.by)}" style="font-size:22px;min-height:60px">
  <h3>${esc(t("jcParts"))}</h3><div id="jcPL">${D.parts.length?D.parts.map((l,i)=>{const p=stPart(l.pid)||{},bad=N.some(x=>x.pid===String(l.pid));return `<div class="jcP${bad?" neg":""}" data-pid="${esc(l.pid)}"><span class="pn"><b>${esc(p.pn||"")}</b> ${esc(p.name||"")}</span><span class="q">× ${esc(svNum(l.qty))} ${esc(p.unit||"")}</span><span class="hint">${esc(t("stIn"))}: ${esc(svNum(stStock(l.pid)))}</span><button type="button" class="sm red jcRm" data-i="${i}" aria-label="remove">✖</button></div>`}).join(""):`<p class="hint">${esc(t("jcNoP"))}</p>`}</div>
  ${P.length?`<select id="jcPart" style="font-size:19px;min-height:60px;width:100%"><option value="">${esc(t("jcPick"))}</option>${P.map(p=>`<option value="${esc(p.id)}">${ptVeh(p)?"":"🌐 "}${esc(p.pn)} – ${esc(p.name)} (${esc(svNum(stStock(p.id)))} ${esc(p.unit||"")})</option>`).join("")}</select><div class="jcAdd"><input id="jcQty" type="text" inputmode="decimal" value="1" aria-label="${esc(t("jcQty"))}" style="font-size:22px;min-height:60px"><button type="button" class="sec" id="jcAddP">${esc(t("jcAddP"))}</button></div>`:`<p class="hint" id="jcNoPick">${esc(stParts().length?t("pvPickNone"):t("stNone"))}</p>`}
  <h3><label for="jcEvery">${esc(t("jcNext"))} – ${esc(un==="m"?t("svEveryM"):t("svEvery"))}</label></h3><input id="jcEvery" type="text" inputmode="decimal" value="${esc(D.every)}" style="font-size:22px;min-height:60px"><p class="hint" id="jcDueP">${esc(t("jcRestart"))}: <b>${esc(jcDueTxt(un,due))}</b></p>
  ${N.length?`<div class="jcNegBox" id="jcNeg">⚠️ ${esc(t("jcNeg"))}: ${esc(jcNegTxt(N))}${u.admin?"":`<br>${esc(t("jcNegAdm"))}`}</div>${u.admin?`<label class="permT jcOverL"><span>${esc(t("jcOver"))}</span><input type="checkbox" id="jcOver"${D.over?" checked":""} style="width:32px;height:32px"></label>`:""}`:""}
- <p class="err" id="jcErr"></p><button type="button" class="stBig stGreen" id="jcSave">${esc(t("jcSave"))}</button><button type="button" class="sec" id="jcBack">${esc(t("back"))}</button></div>`}
+ <p class="err" id="jcErr"></p><button type="button" class="stBig stGreen" id="jcSave">${esc(t("jcSave"))}</button></div>`}
 function jcListHTML(u,v){const J=jcJobs(v.fleet);
- return `<div class="box" id="jcList"><h2>${esc(t("jcList"))} – ${esc(v.fleet)} ${esc(v.name||"")}</h2>${canKind("jc","add")?`<button type="button" class="stBig stGreen" id="jcNewB">${esc(t("jcNew"))}</button>`:""}
+ return `<button type="button" class="sec" id="jcBack">${esc(t("back"))}</button><div class="box" id="jcList"><h2>${esc(t("jcList"))} – ${esc(v.fleet)} ${esc(v.name||"")}</h2>${canKind("jc","add")?`<button type="button" class="stBig stGreen" id="jcNewB">${esc(t("jcNew"))}</button>`:""}
  ${J.length?J.map(j=>`<div class="jcIt" data-j="${esc(j.id)}"><div class="r1"><span>${esc(j.no||j.id)}</span><span>${esc(svDt(j.date))}</span></div><div class="r2">${esc(t("jcMeter"))}: ${esc(j.meter===""||j.meter==null?"—":svNum(j.meter)+" "+svU(j.mu))}</div><div class="r2b">${esc(t("jcBy"))}: <span class="jby" style="white-space:nowrap">${esc(j.by)}</span> ${fixBtn("jc",j.id,"by")}</div><div class="r3"><span class="jw">${esc(j.work)}</span> ${fixBtn("jc",j.id,"work")}</div><div class="r4">${(j.parts||[]).length?(j.parts||[]).map(l=>`🔩 ${esc(l.pn)} ${esc(l.name)} × ${esc(svNum(l.qty))} ${esc(l.unit||"")}`).join("<br>"):esc(t("jcNoP"))}</div><div class="hint">${esc(t("jcNextAt"))}: ${esc(jcDueTxt(j.unit,j.due))}</div>${j.override?`<div class="jcOvN">⚠️ ${esc(t("jcOverN"))} · ${esc(j.override.by||"")}</div>`:""}${fixedNote(j)}<button type="button" class="sec jcPrB" data-jp="${esc(j.id)}">${esc(t("jcPrint"))}</button></div>`).join(""):`<p class="hint">${esc(t("jcNone"))}</p>`}
- <button type="button" class="sec" id="jcBack">${esc(t("back"))}</button></div>`}
+ </div>`}
 function jcBtns(v){const n=jcJobs(v.fleet).length;return `<div class="jcBtns">${canKind("jc","add")?`<button type="button" class="stBig stGreen" id="jcNewB">${esc(t("jcNew"))}</button>`:""}${canKind("jc","view")?`<button type="button" class="sec stBig" id="jcListB">${esc(t("jcList"))} (${n})</button>`:""}</div>`}
 function jcGrab(){const D=jcD;if(!D)return;const g=id=>$(id)?$(id).value:null;let x;
- if((x=g("jcDate"))!=null)D.date=x.trim();if((x=g("jcWork"))!=null)D.work=x.trim();if((x=g("jcBy"))!=null)D.by=x.trim();if((x=g("jcEvery"))!=null)D.every=x.trim();if($("jcOver"))D.over=$("jcOver").checked}
-function jcSaveFn(u){jcGrab();const D=jcD,v=jcVehNow();if(!D||!v)return;
- if(!/^\d{4}-\d{2}-\d{2}$/.test(D.date)||D.date>svToday()||!D.work||!D.by)return errSet("jcErr",t("jcBad"));
+ if((x=g("jcDate"))!=null)D.date=x.trim();if((x=g("jcWork"))!=null)D.work=x.trim();if((x=g("jcBy"))!=null)D.by=x.trim();if((x=g("jcEvery"))!=null)D.every=x.trim();if($("jcOver"))D.over=$("jcOver").checked;wlGrab("jc",D.W)}
+function jcSaveFn(u){jcGrab();const D=jcD,v=jcVehNow();if(!D||!v)return;const WL=wlFinal(D.W||wlNew()),WK=WL.length?wlTxt(WL,D.work):D.work;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(D.date)||D.date>svToday()||!WK||!D.by)return errSet("jcErr",t("jcBad"));
  const ev=numV(D.every);if(!(numOk(D.every)&&ev>0))return errSet("jcErr",t("jcEvBad"));
  if(D.unit!=="m"&&!jcHasM(v))return errSet("jcErr",t("jcNoMeter"));
  const N=jcNegs(D);if(N.length&&!(u.admin&&D.over)){render();return errSet("jcErr",t("jcNeg")+": "+jcNegTxt(N)+(u.admin?"":" "+t("jcNegAdm")))}
  const ts=Date.now(),id="j"+ts,sid="s"+ts,at=new Date(ts).toISOString(),due=jcDue(Object.assign({},D,{every:ev}),v),meter=jcHasM(v)?+v.reading:"";
  const parts=D.parts.map(l=>{const p=stPart(l.pid)||{};return {pid:String(l.pid),pn:p.pn||"",name:p.name||"",unit:p.unit||"",qty:+l.qty}});
- const rec={id:id,no:"JC-"+D.date.replace(/-/g,"").slice(2)+"-"+String(ts).slice(-4),fleet:String(v.fleet),name:v.name||"",date:D.date,meter:meter,mu:svDefUnit(v),work:D.work,by:D.by,parts:parts,unit:D.unit,every:ev,due:due,sid:sid,user:u.name,at:at};
+ const rec={id:id,no:"JC-"+D.date.replace(/-/g,"").slice(2)+"-"+String(ts).slice(-4),fleet:String(v.fleet),name:v.name||"",date:D.date,meter:meter,mu:svDefUnit(v),work:WK,by:D.by,parts:parts,unit:D.unit,every:ev,due:due,sid:sid,user:u.name,at:at};
+ if(WL.length){rec.wl=WL;rec.wnote=D.work}
  if(N.length)rec.override={by:u.name,at:at,lines:N};
  if(put("jc",id,rec)===false)return;
- put("s",sid,{id:sid,fleet:String(v.fleet),unit:D.unit,due:due,every:ev,done:true,meter:meter,mu:svDefUnit(v),note:D.work.slice(0,160),by:D.by,day:D.date,job:id,at:at});
- jcD=null;jcMode="list";toast(t("jcOk"));render()}
+ put("s",sid,{id:sid,fleet:String(v.fleet),unit:D.unit,due:due,every:ev,done:true,meter:meter,mu:svDefUnit(v),note:WK.slice(0,160),by:D.by,day:D.date,job:id,at:at});
+ formDraftDrop("jc_"+String(v.fleet));jcD=null;jcMode="list";toast(t("jcOk"));afterSave(true)}
 /* A4 job card: same layout + company green as the approved a4-green Service report (.svA4 classes) */
 function jcPrintHTML(j,u){const site=svSite(),P=j.parts||[],tot=stR(P.reduce((a,l)=>a+(+l.qty||0),0)),veh=svVeh().find(x=>String(x.fleet)===String(j.fleet))||{};
- return `<div id="jcPrint" class="svA4"><div class="hd"><div class="l"><img src="icons/icon-192.png?v=14" alt=""><div><div class="co">${esc(C.NAME)}</div><div class="co2">${esc(t("jcT").replace("📋 ",""))}</div></div></div>
+ return `<div id="jcPrint" class="svA4"><div class="hd"><div class="l"><img src="icons/icon-192.png?v=15" alt=""><div><div class="co">${esc(C.NAME)}</div><div class="co2">${esc(t("jcT").replace("📋 ",""))}</div></div></div>
  <div class="r"><div class="title">${esc(t("jcA4T"))}</div><table class="meta"><tr><td class="k">${esc(t("jcNo"))}</td><td id="jcA4No">${esc(j.no||j.id)}</td></tr><tr><td class="k">${esc(t("rsDate"))}</td><td>${esc(svDt(j.date))}</td></tr><tr><td class="k">${esc(t("rsSite"))}</td><td>${esc(site||"—")}</td></tr></table></div></div>
  <h2>${esc(t("jcSec1"))}</h2><table class="t" id="jcA4V"><thead><tr><th>${esc(t("rsUnit"))}</th><th>${esc(t("rsDesc"))}</th><th class="n">${esc(t("rsMeterAt"))}</th><th>${esc(t("rsBasis"))}</th><th class="n">${esc(t("jcNextAt"))}</th></tr></thead><tbody><tr><td class="id">${esc(j.fleet)}</td><td>${esc(j.name||veh.name||"")}</td><td class="n">${esc(j.meter===""||j.meter==null?"—":svNum(j.meter)+" "+svU(j.mu))}</td><td>${esc((j.unit==="m"?t("rsMon"):j.unit==="h"?t("rsHrs"):"km")+(j.every?" / "+svNum(j.every):""))}</td><td class="n">${esc(jcDueTxt(j.unit,j.due))}</td></tr></tbody></table>
  <h2>${esc(t("jcSec2"))}</h2><div class="notes" id="jcA4W">${esc(j.work)}</div><div class="note">${esc(t("rsDoneBy"))}: <b>${esc(j.by)}</b></div>
@@ -1099,7 +1218,7 @@ function bindJob(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const v=jc
  on("jcAddP",()=>{jcGrab();const pid=$("jcPart").value,qs=$("jcQty").value;if(!pid||!numOk(qs)||!(numV(qs)>0))return errSet("jcErr",t("jcBadQ"));jcD.parts.push({pid:pid,qty:numV(qs)});render()});
  document.querySelectorAll(".jcRm").forEach(b=>b.onclick=()=>{jcGrab();jcD.parts.splice(+b.dataset.i,1);render()});
  const ev=$("jcEvery"),dt=$("jcDate");if(dt){const tx=()=>{const e=$("jcDateTx");if(e)e.textContent="📅 "+jcDMY(dt.value)};dt.addEventListener("input",tx);dt.addEventListener("change",tx);dt.addEventListener("click",()=>{try{dt.showPicker()}catch(e){}})}const pv=()=>{jcGrab();const p=$("jcDueP");if(p&&v)p.innerHTML=`${esc(t("jcRestart"))}: <b>${esc(jcDueTxt(jcD.unit,jcDue(jcD,v)))}</b>`};if(ev)ev.oninput=pv;if(dt)dt.onchange=pv;
- on("jcSave",()=>jcSaveFn(u));
+ on("jcSave",()=>jcSaveFn(u));if(jcD&&jcD.W)bindWl("jc",jcD.W);
  document.querySelectorAll("[data-jp]").forEach(b=>b.onclick=()=>jcPrint(b.dataset.jp))}
 Object.assign(window.TMC,{C:C,svSkip:svSkip,svVehList:()=>svVeh(),ptVeh:ptVeh,ptFor:ptFor,formDirty:()=>formDirty,stStock:stStock,stOrder:stOrder,stOrdXlsx:stOrdXlsx,jcPrint:jcPrint,jcPrep:jcPrep,jcPrintHTML:jcPrintHTML,stMode:()=>stMode,jcMode:()=>jcMode});
 (()=>{const st=document.createElement("style");st.textContent=`.stBig{display:block;width:100%;min-height:72px;font-size:22px;font-weight:800;margin:8px 0}.stGreen{background:#1B7F3B!important;color:#fff!important;border-color:#1B7F3B!important}.stRed{background:#dc2626!important;color:#fff!important;border-color:#991b1b!important}
@@ -1113,6 +1232,7 @@ Object.assign(window.TMC,{C:C,svSkip:svSkip,svVehList:()=>svVeh(),ptVeh:ptVeh,pt
 window.TMC.appBindAll=()=>document.querySelectorAll("[data-tab]").forEach(b=>{const o=b.onclick;b.onclick=()=>{if(b.dataset.tab==="store")stMode="";jcMode="";jcD=null;if(o)o()}});
 /* ==================== APP FEATURES END ==================== */
 function canHTML(u){
+  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
   if(u.admin)return `<div class="box"><h2>✅ ${esc(t("can"))}</h2><p><b>${esc(t("canAll"))}</b></p></div>`;
   return `<div class="box" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
 }
@@ -1124,13 +1244,13 @@ function permTicks(u){
 let openU=null; // Admin users list: which person is open (list form like Purchases)
 function usersHTML(me_){
   const U=users(),lab={pending:t("pend"),active:t("act"),rejected:t("rej"),blocked:t("blk")};
-  const sum=u=>u.admin?"⭐ "+t("admin"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
+  const sum=u=>u.admin?(isMain(u)?"🛡️ ":"")+"⭐ "+t("admin"):isDep(u)?"🎖️ "+t("depT"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
   const ico={pending:"⏳",active:"🟢",rejected:"⛔",blocked:"🚫"};
   const row=u=>{const o=openU===u.id||u.status==="pending";return `<div class="urow ulr" data-uid="${esc(u.id)}" style="display:block;padding:0;border:0"><button type="button" class="uli" data-open="${esc(u.id)}"><span class="ui">${ico[u.status]||"👤"}</span><span class="ut"><span class="n">${esc(u.name)}</span> <span class="st ${esc(u.status)}">${esc(lab[u.status]||u.status)}</span><small>${esc(sum(u))}</small></span><span class="ch">${o?"⌄":"›"}</span></button>${o?`<div class="uopen"><div class="acts">
-   ${u.status==="pending"&&!isMainU(u)?`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button><button type="button" class="sm red" data-ud="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`:""}
-   ${u.status==="active"&&u.id!==me_.id&&!isMainU(u)?`<button type="button" class="sm red" data-ud="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
-   ${(u.status==="blocked"||u.status==="rejected")&&!isMainU(u)?`<button type="button" class="sm red" data-ud="${u.status==="blocked"?"block":"reject"}" data-id="${esc(u.id)}">${esc(t("dscOld"))}</button>`:""}
-   ${u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}</div>${permTicks(u)}</div>`:""}</div>`};
+   ${u.status==="pending"&&!isMainU(u)?`${isDep(me_)&&NK(u.name)===ADMIN_KEY?"":`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button>`}<button type="button" class="sm red" data-ud="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`:""}
+   ${me_.admin&&u.status==="active"&&u.id!==me_.id&&!isMainU(u)?`<button type="button" class="sm red" data-ud="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
+   ${me_.admin&&(u.status==="blocked"||u.status==="rejected")&&!isMainU(u)?`<button type="button" class="sm red" data-ud="${u.status==="blocked"?"block":"reject"}" data-id="${esc(u.id)}">${esc(t("dscOld"))}</button>`:""}
+   ${me_.admin&&u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}${depCtl(u,me_)}</div>${me_.admin&&!isDep(u)?permTicks(u):""}</div>`:""}</div>`};
   const pend=U.filter(u=>u.status==="pending"),rest=U.filter(u=>u.status!=="pending").sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   return `<div class="box"><h3>⏳ ${esc(t("pend"))}</h3>${pend.length?pend.map(row).join(""):`<p class="hint">${esc(t("noPend"))}</p>`}</div><div class="box"><h3>👥 ${esc(t("users"))}</h3>${rest.map(row).join("")}</div>`;
 }
@@ -1141,14 +1261,14 @@ const isMainU=u=>!!(u&&u.admin&&NK(u.name)===ADMIN_KEY);window.TMC.isMainU=isMai
 /* v10: the main Admin record may only change in ways that keep it Active, Admin and named with the main name or an alias (Reset PIN stays allowed) */
 function mainEditWhy(o,d){if(!isMainU(o))return "";if(!d||typeof d!=="object"||d.status!=="active")return "dscMain";if(!d.admin)return "mainDem";if(NK(d.name)!==ADMIN_KEY)return "mainRen";return ""}
 window.TMC.mainEditWhy=mainEditWhy;
-function discardWhy(u){const m=me();if(!m||!m.admin)return "dscTok";if(u.id===m.id)return "dscSelf";if(isMainU(u))return "dscMain";
-  if(u.admin&&!users().some(x=>x.id!==u.id&&x.admin&&x.status==="active"))return "dscLast";if(!canFix())return "dscTok";return ""}
+function discardWhy(u){const m=me();if(!m||!(m.admin||(isDep(m)&&u.status==="pending"&&!u.admin)))return m&&isDep(m)?"depNo":"dscTok";if(u.id===m.id)return "dscSelf";if(isMainU(u))return "dscMain";
+  if(u.admin&&!users().some(x=>x.id!==u.id&&x.admin&&x.status==="active"))return "dscLast";if(m.admin?!canFix():!(sTok()||!sCode()))return "dscTok";return ""}
 function discardUser(id){const u=users().find(x=>x.id===id);if(!u)return false;const w=discardWhy(u);if(w){toast(t(w));return false}
   const k="u:"+id;R[k]={kind:"u",id:String(id),u:Math.max(Date.now(),R[k]?R[k].u+1:0),del:1,data:{discarded:1,at:new Date().toISOString()}};dirty[k]=1;saveR();syncSoon();
   if(openU===id)openU=null;toast(t("dscDone").replace("%n",u.name));render();return true}
 window.TMC.discardUser=discardUser;
 function discardModal(id,why,again){const u=users().find(x=>x.id===id);if(!u)return;const w=discardWhy(u);
-  if(w==="dscTok"&&!again&&me()&&me().admin&&!sTok()){relogNo=0;return Promise.resolve(syncNow()).then(()=>discardModal(id,why,1),()=>discardModal(id,why,1))}  // Admin token missing (team code): fetch one first
+  if(w==="dscTok"&&!again&&me()&&canApproveUsers(me())&&!sTok()){relogNo=0;return Promise.resolve(syncNow()).then(()=>discardModal(id,why,1),()=>discardModal(id,why,1))}  // Admin token missing (team code): fetch one first
   if(w)return toast(t(w));
   const m=document.createElement("div");m.className="modal";m.id="dscM";
   m.innerHTML=`<div class="card dsc"><h2>${esc(t(why==="reject"?"dscRT":"dscBT").replace("%n",u.name))}</h2><p class="hint" style="font-size:18px">${esc(t("dscH").replace("%n",u.name))}</p><button type="button" class="red" id="dscY">${esc(t("dscY"))}</button><button type="button" class="sec" id="dscN">${esc(t("dscN"))}</button></div>`;
@@ -1157,36 +1277,41 @@ function bindUsers(){
   document.querySelectorAll("[data-ud]").forEach(b=>b.onclick=()=>discardModal(b.dataset.id,b.dataset.ud));
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.open?null:b.dataset.open;render()});
   document.querySelectorAll("[data-ua]").forEach(b=>b.onclick=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;const mm=me();if(!mm||!(mm.admin||(isDep(mm)&&a==="approve"&&u.status==="pending"&&!u.admin&&NK(u.name)!==ADMIN_KEY)))return toast(t("depNo"));/* VER 16 */
     if(isMainU(u)&&a!=="reset"&&a!=="approve")return toast(t("dscMain"));  // v9: main Admin is protected (v10: put() also refuses demote / rename)
     if(a==="approve"||a==="unblock")u.status="active";if(a==="reject")u.status="rejected";if(a==="block")u.status="blocked";
     if(a==="reset"){delete u.pinH;delete u.salt;delete u.hasPin;u.pinReset=Date.now()}
     if(a==="approve"&&!Array.isArray(u.perms))u.perms=(C.PERM_DEFAULT||[]).slice();
     put("u",u.id,u);render()});
   document.querySelectorAll("input[data-pp]").forEach(b=>b.onchange=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin)return;
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin||!me()||!me().admin)return;
     const s=new Set(permsOf(u));if(b.checked)s.add(b.dataset.pp);else s.delete(b.dataset.pp);
     u.perms=(C.PERMS||[]).map(p=>p.id).filter(id=>s.has(id));put("u",u.id,u);render()});
+  document.querySelectorAll("[data-dep]").forEach(b=>b.onclick=()=>{setDeputy(b.dataset.dep,b.dataset.on==="1");render()});  /* VER 16 */
 }
 function settingsHTML(u){
-  const lo=+(L.get("lastOk")||0);
   return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
   <div class="box"><h3>📍 ${esc(t("rsSiteSet"))}</h3><input id="sSite" type="text" autocomplete="off" spellcheck="false" maxlength="80" value="${esc(L.get("site")||"")}"><button type="button" class="sec" id="siteSave">${esc(t("rsSiteSave"))}</button><p class="hint" id="siteMsg"></p></div>
-  <div class="box"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleDateString(dLoc(),{day:"numeric",month:"short",year:"numeric"})+" "+hm(new Date(lo))):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
+  <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
+  <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
+  <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
+  <div class="box">${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+}
+function syncHTML(u){
+  const lo=+(L.get("lastOk")||0);
+  return `<div class="box" id="syncScrBox"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleDateString(dLoc(),{day:"numeric",month:"short",year:"numeric"})+" "+hm(new Date(lo))):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
   ${u.admin?`<label class="hint">${esc(t("syncUrl"))}</label><div class="pw"><input id="sUrl" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-su" value="${esc(sUrl())}"><button type="button" class="eye" data-eye="sUrl">👁</button></div>
   <label class="hint">${esc(t("syncCode"))}</label><div class="pw"><input id="sCode" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-sc" value="${esc(sCode())}"><button type="button" class="eye" data-eye="sCode">👁</button></div>
-  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>
-  <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
-  <div class="box"><button type="button" class="sec" id="hShare">📤 ${esc(t("share"))}</button>${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>`;
 }
 function bindMain(u){
   {const hl=$("hLang");if(hl)hl.onchange=()=>{lang=hl.value;L.set("lang",lang);render()}}
   bindCommon();
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;shareQr=0;syncScr=0;render()});
   if(window.TMC.appBindAll)window.TMC.appBindAll(u);
   /* SERVICE HOOK 2/3 (approved): bind Home list */ if(tab==="home"&&window.TMC.bindHomeExtra)window.TMC.bindHomeExtra(u);
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("hSync",()=>syncNow());on("hShare",shareModal);
+  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(shareQr)drawShareQr();
   on("sSave",()=>{L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   on("siteSave",()=>{const v=$("sSite").value.trim();if(v)L.set("site",v);else L.del("site");const m=$("siteMsg");if(m)m.textContent=t("rsSiteOk")});
@@ -1221,6 +1346,18 @@ function draftBind(u){document.querySelectorAll("[data-draft]").forEach(el=>{con
   el.addEventListener("input",()=>{if(el.value)L.set(k,el.value);else L.del(k)})})}
 function draftClear(k){const u=me();if(u)L.del(dKey(u,k))}
 window.TMC.draftClear=draftClear;
+function formDraftKey(k){const u=me();return u?dKey(u,"formDraft_"+k):""}
+function formDraftGet(k){const key=formDraftKey(k);return key?L.j(key,null):null}
+function formDraftSet(k,v){const key=formDraftKey(k);if(key)L.sj(key,v)}
+function formDraftDrop(k){const key=formDraftKey(k);if(key)L.del(key)}
+function formDraftable(){return tab==="work"&&((jcMode==="new"&&!!jcD)||(mnMode==="new"&&!!mnD)||(!!svSel&&!!$("svSave"))||!!$("exTxt"))}
+function formDraftKeep(){
+  const u=me();if(!u||tab!=="work")return;
+  if(jcMode==="new"&&jcD){jcGrab();formDraftSet("jc_"+jcD.fleet,jcD)}
+  if(mnMode==="new"&&mnD){mnGrab();formDraftSet("mn_"+mnD.fleet+"_"+mnD.type,mnD)}
+  if(svSel&&$("svSave")){wlGrab("sv",svW);formDraftSet("sv_"+svSel,{unit:window.TMC.svUnit||svUnitOverride||"",every:$("svEvery")?$("svEvery").value:"",due:$("svDue")?$("svDue").value:"",done:!!($("svDone")&&$("svDone").checked),note:$("svNote")?$("svNote").value:"",W:svW})}
+}
+window.TMC.formDraftGet=formDraftGet;window.TMC.formDraftDrop=formDraftDrop;window.TMC.formDraftKeep=formDraftKeep;
 
 /* ---------------- Sync status + unsynced warning ---------------- */
 let pendSince=0;
@@ -1245,6 +1382,69 @@ window.TMC.toast=toast;
    (e.g. the moment you tap Save). Now, once you type or tick on the current screen, a sync does not redraw it;
    the new data shows at your next tap (any button that changes the screen redraws as before). */
 let formDirty=0;document.addEventListener("input",e=>{const el=e.target;if(el&&el.closest&&el.closest("#app")&&!el.dataset.nodirty&&el.id!=="langSel"&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))formDirty=1},true);
+/* VER 10 BACK: a big "← Back" bar at the TOP of every screen except Home (staff-friendly).
+   Order: 1) one level up inside the screen (report → report list, app hooks), 2) the screen's own top Back
+   button if it has one (kept, made big), 3) the previous screen, 4) Home. A half-filled form asks
+   "Leave without saving?" Yes / No first. Bottom tabs are unchanged. Apps extend window.TMC.nav. */
+Object.assign(T.en,{navBack:"← Back",navLeave:"Leave without saving?",navYes:"Yes",navNo:"No"});
+Object.assign(T.fr,{navBack:"← Retour",navLeave:"Quitter sans enregistrer ?",navYes:"Oui",navNo:"Non"});
+if(T.ar)Object.assign(T.ar,{navBack:"← رجوع",navLeave:"خروج بدون حفظ؟",navYes:"نعم",navNo:"لا"});
+const NAV={st:[],last:"",up:0,skip:0,pass:0,sticky:0,saved:0,keys:[],sets:[],ups:[],sel:[],dirty:[],clear:[]};
+NAV.ups.push(()=>{if(tab==="reports"&&typeof rp!=="undefined"&&rp.id&&REPORTS.length>1){rp.id=null;return true}return false});
+NAV.ups.push(()=>{if(shareQr){shareQr=0;return true}if(syncScr){syncScr=0;return true}return false});
+NAV.keys.push(o=>{if(shareQr)o.qr=1;if(syncScr)o.sy=1;return o});
+NAV.sets.push(o=>{shareQr=o.qr?1:0;syncScr=o.sy?1:0});
+function navKey(){let o={t:tab};NAV.keys.forEach(f=>{o=f(o)||o});return JSON.stringify(o)}
+function navTyped(){return [...document.querySelectorAll("#view input,#view textarea")].some(el=>{const ty=(el.type||"").toLowerCase();if(el.disabled||el.readOnly||/^(button|submit|reset|hidden|checkbox|radio|range|color)$/.test(ty))return false;if(ty==="file")return !!(el.files&&el.files.length);const v=(el.value||"").trim();if(!v)return false;return /^(date|time|datetime-local|month|week)$/.test(ty)?el.value!==el.defaultValue:true})}
+function navDirty(){return NAV.dirty.some(f=>{try{return !!f()}catch(e){return false}})||((!!formDirty||!!NAV.sticky)&&navTyped())}
+function navGoBack(){
+  if(NAV.ups.some(f=>{try{return f()}catch(e){return false}})){NAV.skip=1;render();scrollTo(0,0);return}
+  const cur=NAV.last;for(;;){let k=null;while(NAV.st.length){k=NAV.st.pop();if(k!==NAV.last&&k!==cur)break;k=null}
+  const o=k?JSON.parse(k):{t:"home"};tab=o.t;NAV.sets.forEach(f=>f(o));NAV.skip=1;render();if(!k||NAV.last!==cur)break}scrollTo(0,0);
+}
+function navAsk(yes){
+  const m=document.createElement("div");m.className="modal navAsk";m.id="navAsk";
+  m.innerHTML=`<div class="card"><h2>${esc(t("navLeave"))}</h2><button type="button" class="red" id="navYes">${esc(t("navYes"))}</button><button type="button" class="sec" id="navNo">${esc(t("navNo"))}</button></div>`;
+  document.body.appendChild(m);$("navNo").onclick=()=>m.remove();$("navYes").onclick=()=>{m.remove();yes()};
+}
+function navClear(){const u=me();if(u)document.querySelectorAll("#view [data-draft]").forEach(el=>L.del(dKey(u,el.dataset.draft)));NAV.clear.forEach(f=>{try{f()}catch(e){}});formDirty=0;NAV.sticky=0}
+function afterSave(ok){if(ok===false)return false;NAV.clear.forEach(f=>{try{f()}catch(e){}});formDirty=0;NAV.sticky=0;NAV.saved=1;navGoBack();return true}
+window.TMC.afterSave=afterSave;
+document.addEventListener("click",e=>{
+  const b=e.target&&e.target.closest&&e.target.closest(".navBack");
+  const tb=e.target&&e.target.closest&&e.target.closest("nav.tabs [data-tab]");
+  if(!b&&!tb)return;
+  if(NAV.pass){if(b)NAV.up=1;return}
+  if(navDirty()&&formDraftable()){formDraftKeep();if(b)NAV.up=1;return}
+  if(!b)return;
+  if(!navDirty()){NAV.up=1;return}
+  e.preventDefault();e.stopImmediatePropagation();navAsk(()=>{navClear();NAV.pass=1;try{b.click()}finally{NAV.pass=0}})
+},true);
+function navAfter(){
+  const V=$("view");if(!V||!me())return;
+  const k=navKey();
+  if(NAV.skip)NAV.skip=0;else if(NAV.last&&k!==NAV.last){const i=NAV.st.lastIndexOf(k);if(i>=0)NAV.st.length=i;else if(!NAV.up)NAV.st.push(NAV.last)}NAV.up=0;
+  NAV.last=k;if(NAV.st.length>30)NAV.st.shift();
+  if(tab==="home"){NAV.st=[];return}
+  let b=null;const sel=NAV.sel.join(",");
+  if(sel){const c=V.querySelector(sel);if(c&&c.parentNode===V){let p=c.previousElementSibling,top=true;while(p){if(p.matches(".box,.tiles,table,form,.vgrid"))top=false;p=p.previousElementSibling}if(top)b=c}}
+  if(b){b.classList.add("navBack");b.textContent=t("navBack");V.insertBefore(b,V.firstChild)}
+  else{V.insertAdjacentHTML("afterbegin",`<button type="button" class="navBack" id="navBack">${esc(t("navBack"))}</button>`);$("navBack").onclick=navGoBack}
+}
+/* typing stays "unsaved" across redraws of the SAME screen (e.g. a pick that redraws the form) until a save or a screen change */
+{const r0=render;render=function(){const was=formDirty,k0=NAV.last;r0.apply(this,arguments);navAfter();if(NAV.last!==k0||NAV.saved)NAV.sticky=0;else if(was)NAV.sticky=1;NAV.saved=0};window.TMC.render=render}
+{const p0=put;put=function(){NAV.sticky=0;NAV.saved=1;return p0.apply(this,arguments)}}
+{const m0=remove;remove=function(){NAV.sticky=0;NAV.saved=1;return m0.apply(this,arguments)}}
+window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;
+/* VER 10 BACK END */
+/* Service screens for the base Back (sample 28 Nov): the step inside Set service / Job card / Maintenance / Store / Users is part of the screen key,
+   so the top Back goes one step back. Screens with their own Back keep its logic; it is moved to the TOP and made big (NAV.sel). */
+NAV.keys.push(o=>{if(o.t==="work"){o.sv=svSel;o.jc=jcMode;o.mn=mnMode}if(o.t==="store")o.st=stMode;if(o.t==="users"&&openU)o.ou=openU;return o});
+NAV.sets.push(o=>{if(o.t==="work"){svSel=o.sv||"";jcMode=o.jc==="new"&&!jcD?"":(o.jc||"");mnMode=o.mn==="new"&&!mnD?(o.mn?"pick":""):(o.mn||"");if(!svSel){jcMode="";mnMode=""}}if(o.t==="store")stMode=o.st||"";if(o.t==="users")openU=o.ou||null});
+NAV.sel.push("#svBack","#jcBack","#mnBack","#stBack","#rpBack");
+NAV.dirty.push(()=>tab==="work"&&((jcMode==="new"&&jcD&&jcD.W&&jcD.W.wl.length>0)||(mnMode==="new"&&mnD&&mnD.W&&mnD.W.wl.length>0)||(!!svSel&&!!svW&&svW.f===svSel&&svW.wl.length>0)));
+NAV.clear.push(()=>{if(jcD)formDraftDrop("jc_"+jcD.fleet);if(mnD)formDraftDrop("mn_"+mnD.fleet+"_"+mnD.type);if(svSel)formDraftDrop("sv_"+svSel)});
+
 function onData(){const u=me();if(flow&&flow.s==="wait"&&!u){/* stay */}if(!u&&L.get("uid")){signOut();render();return}
   const a=document.activeElement;if(u&&!formDirty&&!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")))render()}
 
@@ -1276,6 +1476,39 @@ function insHTML(){if(standalone())return "";if(bip)return `<button type="button
 function bindIns(){document.querySelectorAll(".insB").forEach(b=>b.onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;render()})}
 
 /* ---------------- Share app + QR ---------------- */
+/* Share app + Sync screens (from base Share sample). QR is drawn by the bundled shared/qr.js — works offline, no CDN. */
+let shareQr=0,syncScr=0;
+function appShareUrl(){try{return new URL("./",location.href).href}catch(e){return String(location.href||"").split("#")[0]}}
+function shareText(){return t("shareMsg")+" "+appShareUrl()}
+function shareCopy(text){try{navigator.clipboard.writeText(text).then(()=>toast(t("copied")))}catch(e){toast(text)}}
+function shareSheet(url,text){
+  if(navigator.share)return navigator.share({title:C.NAME,text:t("shareMsg"),url:url}).catch(e=>{if(!e||e.name!=="AbortError")shareCopy(text)});
+  shareCopy(text);
+}
+function shareViaWhatsApp(){
+  const url=appShareUrl(),text=shareText(),wa="whatsapp://send?text="+encodeURIComponent(text);
+  window.TMC._lastShare={type:"whatsapp",href:wa,url:url,text:text};
+  if(typeof window.TMC._waOpen==="function"){if(window.TMC._waOpen(wa,text,url))return;shareSheet(url,text);return}
+  let left=false;
+  const mark=()=>{if(document.hidden)left=true};
+  document.addEventListener("visibilitychange",mark);
+  try{const a=document.createElement("a");a.href=wa;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(!left&&!document.hidden)shareSheet(url,text)},900);
+}
+function shareQrHTML(){
+  const url=appShareUrl();
+  return `<div class="box" id="shareQrBox"><canvas id="shareQrCv" class="qrCv" width="280" height="280" aria-label="QR"></canvas><p class="hint">${esc(t("shareH"))}</p><p id="shareQrUrl" style="word-break:break-all"><b>${esc(url)}</b></p><button type="button" id="hWa">${esc(t("shareWa"))}</button></div>`;
+}
+function drawShareQr(){
+  const cv=$("shareQrCv"),url=appShareUrl(),out=$("shareQrUrl");
+  if(out)out.querySelector("b")&& (out.querySelector("b").textContent=url);
+  if(!cv)return;
+  if(window.TMCQR&&typeof TMCQR.draw==="function"){TMCQR.draw(cv,url);return}
+  cv.style.display="none";
+}
+function openShareQr(){shareQr=1;syncScr=0;render();scrollTo(0,0)}
+function openSyncScr(){syncScr=1;shareQr=0;render();scrollTo(0,0)}
+window.TMC.appShareUrl=appShareUrl;window.TMC.shareViaWhatsApp=shareViaWhatsApp;window.TMC.openShareQr=openShareQr;window.TMC.openSyncScr=openSyncScr;
 function shareModal(){
   const url=C.SHARE_URL||new URL("./",location.href).href;
   const m=document.createElement("div");m.className="modal";
