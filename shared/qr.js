@@ -1,6 +1,8 @@
 /* TMC bundled QR generator — works offline, no CDN.
-   Byte mode, versions 1–16, error-correction M (ISO/IEC 18004 tables).
-   window.TMCQR.matrix(text) → 0/1 row array; window.TMCQR.draw(canvas, text) paints it. */
+   Byte mode, versions 1–16, error-correction H by default (M kept for old callers) (ISO/IEC 18004 tables).
+   window.TMCQR.matrix(text[,ec]) → 0/1 row array; window.TMCQR.draw(canvas, text[, opts]) paints it,
+   with the app's own logo (icons/icon-192.png, or opts.logo / canvas data-logo) on a white square in the middle.
+   opts.logo=false → plain QR. H lets up to 30% of the code be covered; the logo pad covers ~4% of the area. */
 (function(root){
   "use strict";
   var EXP=[],LOG=[];
@@ -28,14 +30,23 @@
     }
     return r;
   }
-  /* Level M block groups: [n1, total1, data1, n2, total2, data2?] per version 1..16 */
-  var BLK={
+  /* Block groups per level: [n1, total1, data1, n2, total2, data2?] per version 1..16 */
+  var BLKS={M:{
     1:[1,26,16],2:[1,44,28],3:[1,70,44],4:[2,50,32],5:[2,67,43],
     6:[4,43,27],7:[4,49,31],8:[2,60,38,2,61,39],9:[3,58,36,2,59,37],
     10:[4,69,43,1,70,44],11:[1,80,50,4,81,51],12:[6,58,36,2,59,37],
     13:[8,59,37,1,60,38],14:[4,64,40,5,65,41],15:[5,65,41,5,66,42],
     16:[7,73,45,3,74,46]
-  };
+  },H:{
+    1:[1,26,9],2:[1,44,16],3:[2,35,13],4:[4,25,9],5:[2,33,11,2,34,12],
+    6:[4,43,15],7:[4,39,13,1,40,14],8:[4,40,14,2,41,15],9:[4,36,12,4,37,13],
+    10:[6,43,15,2,44,16],11:[3,36,12,8,37,13],12:[7,42,14,4,43,15],
+    13:[12,33,11,4,34,12],14:[11,36,12,5,37,13],15:[11,36,12,7,37,13],
+    16:[3,45,15,13,46,16]
+  }};
+  var ECB={M:0,H:2}; /* format-info level bits: L=01 M=00 Q=11 H=10 */
+  var BLK=BLKS.H,EC="H";
+  function useEc(ec){EC=(ec==="M")?"M":"H";BLK=BLKS[EC]}
   var ALIGN={
     2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],
     9:[6,26,46],10:[6,28,50],11:[6,30,54],12:[6,32,58],13:[6,34,62],
@@ -120,8 +131,8 @@
   }
   function reserved(m,r,c){return m[r][c]===2||m[r][c]===3}
   function formatBits(mask){
-    /* M = 00, 5-bit data, BCH 10, xor 0x5412 */
-    var data=mask,d=data<<10,gen=0x537;
+    /* level bits + mask, 5-bit data, BCH 10, xor 0x5412 */
+    var data=(ECB[EC]<<3)|mask,d=data<<10,gen=0x537;
     for(var i=14;i>=10;i--)if((d>>>i)&1)d^=gen<<(i-10);
     return (data<<10|d)^0x5412;
   }
@@ -254,20 +265,41 @@
     s+=k5*10;
     return s;
   }
-  function matrix(text){
+  function matrix(text,ec,forceMask){
+    useEc(ec);
     text=String(text==null?"":text);
     var bytesLen=unescape(encodeURIComponent(text)).length;
     var v=choose(bytesLen);
     var data=interleave(dataBits(text,v),v);
     var base=buildFunc(v),best=null,bestS=1e9;
     for(var mask=0;mask<8;mask++){
+      if(forceMask!=null&&mask!==forceMask)continue;
       var m=placeData(base,data,v,mask),s=penalty(m);
       if(s<bestS){bestS=s;best=m}
     }
     return to01(best);
   }
-  function draw(canvas,text){
-    var m=matrix(text),n=m.length;
+  var LOGOS={};
+  function logoSrc(canvas,opts){
+    if(opts&&opts.logo===false)return "";
+    if(opts&&typeof opts.logo==="string")return opts.logo;
+    var d=canvas&&canvas.getAttribute&&canvas.getAttribute("data-logo");
+    if(d==="none")return "";
+    return d||"icons/icon-192.png";
+  }
+  function paintLogo(canvas,img,box){
+    try{
+      var ctx=canvas.getContext("2d"),x=box.x,y=box.y,s=box.s,r=Math.round(s*0.18);
+      ctx.fillStyle="#fff";ctx.beginPath();
+      ctx.moveTo(x+r,y);ctx.lineTo(x+s-r,y);ctx.quadraticCurveTo(x+s,y,x+s,y+r);ctx.lineTo(x+s,y+s-r);ctx.quadraticCurveTo(x+s,y+s,x+s-r,y+s);
+      ctx.lineTo(x+r,y+s);ctx.quadraticCurveTo(x,y+s,x,y+s-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fill();
+      var p=Math.max(2,Math.round(s*0.08));
+      ctx.drawImage(img,x+p,y+p,s-2*p,s-2*p);
+      canvas.setAttribute("data-qr-logo","1");
+    }catch(e){canvas.setAttribute("data-qr-logo","0")}
+  }
+  function draw(canvas,text,opts){
+    var m=matrix(text,(opts&&opts.ec)||"H"),n=m.length;
     if(!canvas||!canvas.getContext)return m;
     var ctx=canvas.getContext("2d"),pad=4,dim=n+pad*2;
     var w=canvas.width||280,h=canvas.height||280;
@@ -277,9 +309,21 @@
     ctx.fillStyle="#000";
     var sc=Math.floor(Math.min(w,h)/dim),ox=Math.floor((w-sc*dim)/2),oy=Math.floor((h-sc*dim)/2);
     for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m[r][c])ctx.fillRect(ox+(c+pad)*sc,oy+(r+pad)*sc,sc,sc);
+    canvas.setAttribute("data-qr-ec",EC);
+    var src=logoSrc(canvas,opts);canvas.removeAttribute("data-qr-logo");
+    if(src&&EC==="H"){
+      /* white pad ≈ 22% of the code width, snapped to whole modules and centred */
+      var mods=Math.max(5,Math.round(n*0.22));if((n-mods)%2)mods++;
+      var box={x:ox+(pad+(n-mods)/2)*sc,y:oy+(pad+(n-mods)/2)*sc,s:mods*sc};
+      var tok=String(Date.now())+Math.random();canvas._tmcQrTok=tok;
+      var img=LOGOS[src];
+      if(!img){img=new Image();img.decoding="async";img.src=src;LOGOS[src]=img}
+      if(img.complete&&img.naturalWidth)paintLogo(canvas,img,box);
+      else img.addEventListener("load",function(){if(canvas._tmcQrTok===tok)paintLogo(canvas,img,box)},{once:true});
+    }
     return m;
   }
-    var api={matrix:matrix,draw:draw};
+    var api={matrix:matrix,draw:draw,ec:"H",logo:true};
   root.TMCQR=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:typeof global!=="undefined"?global:this);
