@@ -23,7 +23,7 @@
  "APP_ID": "tmcservice",
  "NAME": "TMC Service",
  "SHORT": "TMC Service",
- "VER": 19,
+ "VER": 20,
  "COLOR": "#1d4ed8",
  "COLOR_DARK": "#1e3a8a",
  "REPORT_COLOR": "#1B7F3B",
@@ -478,7 +478,7 @@ function render(){
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";if(window.TMC.appViews&&window.TMC.appViews[tab]&&!tabsOf(u).some(x=>x[0]===tab))tab="home";
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";if(window.TMC.appViews&&window.TMC.appViews[tab]&&!tabsOf(u).concat(tilesOf(u)).some(x=>x[0]===tab))tab="home";
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png?v=16" alt=""><div class="t"><span class="tN">${esc(C.SHORT)}</span><span class="hVer" id="hVer" dir="ltr">${esc(appLabel())}</span></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar","af"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
@@ -487,7 +487,10 @@ function render(){
 function fitTabs(){document.querySelectorAll("nav.tabs .tlab").forEach(el=>{el.style.fontSize="";el.style.textOverflow="";let fs=parseFloat(getComputedStyle(el).fontSize)||13;const min=6.5;while(el.scrollWidth>el.clientWidth+0.5&&fs>min){fs=Math.max(min,Math.round((fs-0.5)*10)/10);el.style.fontSize=fs+"px"}if(el.scrollWidth>el.clientWidth+0.5)el.style.textOverflow="ellipsis"})}
 window.addEventListener("resize",fitTabs);
 /* ONE list feeds the bottom tabs AND the Home tiles (same screens, icons, names, order) */
-function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","🧩"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(window.TMC.appTabs?window.TMC.appTabs(u):[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function tabsOf(u){return [["home","🏠"],...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["share","📲"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+/* v20 (9 Dec 2026): standard 5 bottom tabs. The work screens are big Home tiles; My rights is a Settings button; Share app is its own tab. */
+function tilesOf(u){return [...(workOk(u)?[["work","🧩"]]:[]),...(window.TMC.appTabs?window.TMC.appTabs(u):[])]}
+const TABOF={work:"home",store:"home",foodin:"home",can:"settings"};
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
 /* Short bottom-tab / Home-tile names (Fuel style): no word breaks mid-word at 360 px with up to 8 tabs. Headings keep the full names. */
@@ -496,7 +499,7 @@ Object.assign(T.fr,{tl_work:"Service",tl_reports:"Rapp.",tl_store:"Pièces",tl_f
 if(T.ar)Object.assign(T.ar,{tl_work:"الصيانة",tl_reports:"التقارير",tl_store:"القطع",tl_foodin:"الوارد",tl_can:"صلاحياتي",tl_users:"الفريق",tl_settings:"إعدادات"});
 const tbl=k=>(T[lang]&&T[lang]["tl_"+k])||t(k);
 window.TMC.tbl=tbl;
-function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${tab===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc(tbl(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
+function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${((window.TMC.appViews&&window.TMC.appViews[tab]&&!TABOF[tab])?"home":(TABOF[tab]||tab))===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc((k==="home"?"🏠 ":"")+tbl(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
 window.TMC.render=render;
 
 function signinHTML(){
@@ -608,7 +611,7 @@ async function setPin(){
 function viewHTML(u){
   if(tab==="work")return workHTML(u);
   if(tab==="users")return usersHTML(u);
-  if(tab==="settings"&&shareQr)return shareQrHTML();
+  if(tab==="share")return shareQrHTML()+(insHTML()?`<div class="box" id="shareIns">${insHTML()}</div>`:"");
   if(tab==="settings"&&syncScr)return syncHTML(u);
   if(tab==="settings")return settingsHTML(u);
   if(tab==="can")return canHTML(u);
@@ -616,7 +619,7 @@ function viewHTML(u){
   /* SERVICE HOOK 4 (v7): app screens (Parts store) */if(window.TMC.appViews&&window.TMC.appViews[tab])return window.TMC.appViews[tab].html(u);
   const np=users().filter(x=>x.status==="pending").length;
   return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png?v=16" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(dLoc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
-  <div class="tiles">${tabsOf(u).filter(x=>x[0]!=="home").map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(tbl(k))}${n?` (${n})`:""}</button>`).join("")}</div>${/* SERVICE HOOK 1/3 (approved): app list on Home */""}${window.TMC.homeExtra?window.TMC.homeExtra(u):""}`;
+  <div class="tiles">${tilesOf(u).map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"><b>${ic}</b>${esc(tbl(k))}${n?` (${n})`:""}</button>`).join("")}</div>${/* SERVICE HOOK 1/3 (approved): app list on Home */""}${window.TMC.homeExtra?window.TMC.homeExtra(u):""}`;
 }
 /* ---- PHOTO: every photo field = 2 big buttons (camera OR phone gallery), same handler ----
    photoHTML(id) -> HTML; bindPhoto(id, cb) -> cb(dataUrl) after resize/compress (VER 9: max 800px, JPEG 0.5 → ≤ ~100 KB). */
@@ -1297,10 +1300,9 @@ function bindUsers(){
 function settingsHTML(u){
   return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
   <div class="box"><h3>📍 ${esc(t("rsSiteSet"))}</h3><input id="sSite" type="text" autocomplete="off" spellcheck="false" maxlength="80" value="${esc(L.get("site")||"")}"><button type="button" class="sec" id="siteSave">${esc(t("rsSiteSave"))}</button><p class="hint" id="siteMsg"></p></div>
-  <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
+  <div class="box" id="syncBox"><button type="button" class="sec" id="hCan" data-tab="can">✅ ${esc(t("can"))}</button><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
   <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
-  <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
-  <div class="box">${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  <div class="box"><button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
 }
 function syncHTML(u){
   const lo=+(L.get("lastOk")||0);
@@ -1316,7 +1318,7 @@ function bindMain(u){
   if(window.TMC.appBindAll)window.TMC.appBindAll(u);
   /* SERVICE HOOK 2/3 (approved): bind Home list */ if(tab==="home"&&window.TMC.bindHomeExtra)window.TMC.bindHomeExtra(u);
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(shareQr)drawShareQr();
+  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(tab==="share")drawShareQr();
   on("sSave",()=>{L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   on("siteSave",()=>{const v=$("sSite").value.trim();if(v)L.set("site",v);else L.del("site");const m=$("siteMsg");if(m)m.textContent=t("rsSiteOk")});
@@ -1434,7 +1436,7 @@ function navAfter(){
   if(NAV.skip)NAV.skip=0;else if(NAV.last&&k!==NAV.last){const i=NAV.st.lastIndexOf(k);if(i>=0)NAV.st.length=i;else if(!NAV.up)NAV.st.push(NAV.last)}NAV.up=0;
   NAV.last=k;if(NAV.st.length>30)NAV.st.shift();
   if(tab==="home"){NAV.st=[];return}
-  if(tab==="settings"||tab==="share"||tab==="users"||(tab==="reports"&&!(typeof rp!=="undefined"&&rp.id&&REPORTS.length>1)))return;   /* tab screen: leave by tapping another tab (no Back) */
+  if((tab==="settings"&&!syncScr)||tab==="share"||tab==="users"||(tab==="reports"&&!(typeof rp!=="undefined"&&rp.id&&REPORTS.length>1)))return;   /* tab screen: leave by tapping another tab (no Back) */
   let b=null;const sel=NAV.sel.join(",");
   if(sel){const c=V.querySelector(sel);if(c&&c.parentNode===V){let p=c.previousElementSibling,top=true;while(p){if(p.matches(".box,.tiles,table,form,.vgrid"))top=false;p=p.previousElementSibling}if(top)b=c}}
   if(b){b.classList.add("navBack");b.textContent=t("navBack");V.insertBefore(b,V.firstChild)}
