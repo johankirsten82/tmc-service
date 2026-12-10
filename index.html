@@ -23,7 +23,7 @@
  "APP_ID": "tmcservice",
  "NAME": "TMC Service",
  "SHORT": "TMC Service",
- "VER": 20,
+ "VER": 21,
  "COLOR": "#1d4ed8",
  "COLOR_DARK": "#1e3a8a",
  "REPORT_COLOR": "#1B7F3B",
@@ -1302,7 +1302,7 @@ function settingsHTML(u){
   <div class="box"><h3>📍 ${esc(t("rsSiteSet"))}</h3><input id="sSite" type="text" autocomplete="off" spellcheck="false" maxlength="80" value="${esc(L.get("site")||"")}"><button type="button" class="sec" id="siteSave">${esc(t("rsSiteSave"))}</button><p class="hint" id="siteMsg"></p></div>
   <div class="box" id="syncBox"><button type="button" class="sec" id="hCan" data-tab="can">✅ ${esc(t("can"))}</button><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
   <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
-  <div class="box"><button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  <div class="box"><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
 }
 function syncHTML(u){
   const lo=+(L.get("lastOk")||0);
