@@ -23,7 +23,7 @@
  "APP_ID": "tmcservice",
  "NAME": "TMC Service",
  "SHORT": "TMC Service",
- "VER": 21,
+ "VER": 22,
  "COLOR": "#1d4ed8",
  "COLOR_DARK": "#1e3a8a",
  "REPORT_COLOR": "#1B7F3B",
@@ -338,6 +338,12 @@ let R=L.j("recs",{}),dirty=L.j("dirty",{});
 let dev=L.get("dev");if(!dev){dev="d"+Math.random().toString(36).slice(2,10);L.set("dev",dev)}
 const saveR=()=>{L.sj("recs",R);L.sj("dirty",dirty)};
 const all=kind=>Object.keys(R).map(k=>R[k]).filter(r=>r.kind===kind&&!r.del).map(r=>r.data);
+/* TMC STAFF LINK (13 Dec 2026): people from TMC Staff reach this phone as read-only "sf" records from this app's OWN server (kept in this app's own store, so they work offline).
+   Pick lists offer them A to Z; anything can still be typed; nothing is ever written back to Staff; old records keep the names they were saved with. People marked Left are not offered. */
+function staffPeople(){return all("sf").filter(p=>p&&p.name&&p.status!=="left").sort((a,b)=>String(a.name).localeCompare(String(b.name)))}
+function staffNames(extra){const S={};(extra||[]).forEach(n=>{n=String(n==null?"":n).trim();if(n)S[n.toLowerCase().replace(/\s+/g," ")]=n});staffPeople().forEach(p=>{const k=String(p.name).toLowerCase().replace(/\s+/g," ");if(!S[k])S[k]=p.name});return Object.values(S).sort((a,b)=>a.localeCompare(b))}
+function staffDL(id){return `<datalist id="${id}">${staffNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`}
+window.TMC=Object.assign(window.TMC||{},{staffPeople:staffPeople,staffNames:staffNames});
 /* ADMIN FIX RULE: staff may only ADD. Changing/deleting an existing record (not "u") is Admin-only; the server enforces it too. */
 /* PERMISSIONS: the Admin ticks what each person may do (CONFIG.PERMS). Admin = everything. The server checks too. */
 function permsOf(u){return u&&Array.isArray(u.perms)?u.perms:(C.PERM_DEFAULT||[])}
@@ -385,7 +391,7 @@ Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:
 /* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 /* v6 ADMIN FIX RULE (phone): role + token decide, never the team code alone (tests/admin_fix_test_spec.md). */
 function canFix(){const m=me();if(!(m&&m.admin))return false;return !!(sTok()||!sCode())}
-function put(kind,id,data){const k=kind+":"+id;if(kind==="u"){const w=mainEditWhy(users().find(x=>x.id===String(id)),data);if(w){toast(t(w));return false}}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
+function put(kind,id,data){if(kind==="sf")return false;/* Staff people are read-only */const k=kind+":"+id;if(kind==="u"){const w=mainEditWhy(users().find(x=>x.id===String(id)),data);if(w){toast(t(w));return false}}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
 function remove(kind,id){const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -1129,7 +1135,7 @@ function mnFormHTML(u,v){const D=mnD,meter=jcHasM(v)?svNum(v.reading)+" "+svU(sv
  <h3><label for="mnCost">${esc(t("mnCost"))}</label></h3><input id="mnCost" type="text" inputmode="decimal" value="${esc(D.cost)}" style="font-size:22px;min-height:60px">
  ${wlHTML("mn",D.W||(D.W=wlNew()))}
  <h3><label for="mnNotes">${esc(t("wlNote"))}</label></h3><textarea id="mnNotes" rows="3" spellcheck="true" autocapitalize="sentences" style="font-size:20px">${esc(D.notes)}</textarea>
- <h3><label for="mnBy">${esc(t("jcBy"))}</label></h3><input id="mnBy" type="text" autocomplete="off" value="${esc(D.by)}" style="font-size:22px;min-height:60px">
+ <h3><label for="mnBy">${esc(t("jcBy"))}</label></h3><input id="mnBy" list="mnByL" type="text" autocomplete="off" spellcheck="true" autocapitalize="words" value="${esc(D.by)}" style="font-size:22px;min-height:60px">${staffDL("mnByL")}
  <h3>${esc(t("mnPh"))}</h3>${photoHTML("mnPh")}<img id="mnPhImg" class="phPrev" alt="" style="${D.pData?"display:block":"display:none"}"${D.pData?` src="${esc(D.pData)}"`:""}>${D.pData?`<button type="button" class="sec" id="mnPhDel">${esc(t("mnPhDel"))}</button>`:""}
  <p class="hint">${esc(t("mnHint"))}</p>
  <p class="err" id="mnErr"></p><button type="button" class="stBig stGreen" id="mnSave">${esc(t("mnSave"))}</button></div>`}
@@ -1178,7 +1184,7 @@ function jcFormHTML(u,v){const D=jcD,un=D.unit,N=jcNegs(D),P=stParts().filter(p=
  <h3><label for="jcDate">${esc(t("jcDate"))}</label></h3><div class="jcDW"><div id="jcDateTx" class="jcDTx" aria-hidden="true">📅 ${esc(jcDMY(D.date))}</div><input id="jcDate" type="date" max="${esc(svToday())}" value="${esc(D.date)}"></div>
  ${wlHTML("jc",D.W||(D.W=wlNew()))}
  <h3><label for="jcWork">${esc(t("wlNote"))}</label></h3><textarea id="jcWork" rows="3" spellcheck="true" autocorrect="on" autocapitalize="sentences" style="font-size:20px">${esc(D.work)}</textarea>
- <h3><label for="jcBy">${esc(t("jcBy"))}</label></h3><input id="jcBy" type="text" autocomplete="off" value="${esc(D.by)}" style="font-size:22px;min-height:60px">
+ <h3><label for="jcBy">${esc(t("jcBy"))}</label></h3><input id="jcBy" list="jcByL" type="text" autocomplete="off" spellcheck="true" autocapitalize="words" value="${esc(D.by)}" style="font-size:22px;min-height:60px">${staffDL("jcByL")}
  <h3>${esc(t("jcParts"))}</h3><div id="jcPL">${D.parts.length?D.parts.map((l,i)=>{const p=stPart(l.pid)||{},bad=N.some(x=>x.pid===String(l.pid));return `<div class="jcP${bad?" neg":""}" data-pid="${esc(l.pid)}"><span class="pn"><b>${esc(p.pn||"")}</b> ${esc(p.name||"")}</span><span class="q">× ${esc(svNum(l.qty))} ${esc(p.unit||"")}</span><span class="hint">${esc(t("stIn"))}: ${esc(svNum(stStock(l.pid)))}</span><button type="button" class="sm red jcRm" data-i="${i}" aria-label="remove">✖</button></div>`}).join(""):`<p class="hint">${esc(t("jcNoP"))}</p>`}</div>
  ${P.length?`<select id="jcPart" style="font-size:19px;min-height:60px;width:100%"><option value="">${esc(t("jcPick"))}</option>${P.map(p=>`<option value="${esc(p.id)}">${ptVeh(p)?"":"🌐 "}${esc(p.pn)} – ${esc(p.name)} (${esc(svNum(stStock(p.id)))} ${esc(p.unit||"")})</option>`).join("")}</select><div class="jcAdd"><input id="jcQty" type="text" inputmode="decimal" value="1" aria-label="${esc(t("jcQty"))}" style="font-size:22px;min-height:60px"><button type="button" class="sec" id="jcAddP">${esc(t("jcAddP"))}</button></div>`:`<p class="hint" id="jcNoPick">${esc(stParts().length?t("pvPickNone"):t("stNone"))}</p>`}
  <h3><label for="jcEvery">${esc(t("jcNext"))} – ${esc(un==="m"?t("svEveryM"):t("svEvery"))}</label></h3><input id="jcEvery" type="text" inputmode="decimal" value="${esc(D.every)}" style="font-size:22px;min-height:60px"><p class="hint" id="jcDueP">${esc(t("jcRestart"))}: <b>${esc(jcDueTxt(un,due))}</b></p>
